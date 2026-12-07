@@ -1,0 +1,20 @@
+{
+  "document_type": "order_form",
+  "document_type_detail": "다온상점 주문서",
+  "order_id": "DA-20261114-0001",
+  "order_date": "2026-11-14",
+  "customer_name": "정하린",
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "텀블러 (수량 3, 단가 21,000원)",
+      "line_type": "product",
+      "amount": 63000
+    }
+  ],
+  "stated_total": 63000,
+  "calculated_total": 63000,
+  "conflict_detected": false,
+  "source": "order-11.txt"
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "daon-support": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["mcp/daon_support_server.py"],
+      "env": {
+        "DAON_SUPPORT_TOKEN": "${DAON_SUPPORT_TOKEN}",
+        "DAON_DATA_DIR": "${DAON_DATA_DIR:-data}"
+      }
+    }
+  }
+}

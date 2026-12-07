@@ -1,0 +1,42 @@
+diff -u a/src/api/refunds.py b/src/api/refunds.py
+--- a/src/api/refunds.py
++++ b/src/api/refunds.py
+@@ -44,11 +44,11 @@
+     조건에 맞지 않으면 RefundError를 일으킵니다.
+     """
+     if amount <= 0:
+         raise RefundError("환불 금액은 0원보다 커야 합니다.")
+-    if amount > order["total"]:
++    if amount > order["order_total"]:
+         raise RefundError(
+-            "환불 금액이 주문 합계({})를 넘습니다.".format(format_won(order["total"]))
++            "환불 금액이 주문 합계({})를 넘습니다.".format(format_won(order["order_total"]))
+         )
+ 
+ 
+ def process_refund(order_id, amount, reason, today):
+@@ -77,8 +77,9 @@
+         "status": status,
+         "processed_at": parse_date(today).strftime(PROCESSED_DATE_FORMAT),
+     }
+     _refund_log.append(record)
++    print("[debug] refund record:", record)
+     return record
+ 
+ 
+ def list_refunds():
+diff -u a/tests/test_refunds.py b/tests/test_refunds.py
+--- a/tests/test_refunds.py
++++ b/tests/test_refunds.py
+@@ -63,9 +63,10 @@
+         self.assertEqual(record["status"], "pending_approval")
+ 
+     def test_refund_at_limit_waits_for_approval(self):
+         """300,000원짜리 환불도 팀장 승인 대기로 기록합니다."""
+-        process_refund("DA-20261102-0011", 300000, "단순 변심", "2026-11-12")
++        record = process_refund("DA-20261102-0011", 300000, "단순 변심", "2026-11-12")
++        self.assertEqual(record["status"], "pending_approval")
+ 
+ 
+ if __name__ == "__main__":
+     unittest.main()

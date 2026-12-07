@@ -1,0 +1,25 @@
+{
+  "document_type": "receipt",
+  "document_type_detail": "간이 영수증",
+  "order_id": "DA-20261113-0010",
+  "order_date": "2026-11-13",
+  "customer_name": null,
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "커피 머신",
+      "line_type": "product",
+      "amount": 329000
+    },
+    {
+      "description": "머그컵 (사은품)",
+      "line_type": "gift",
+      "amount": 0
+    }
+  ],
+  "stated_total": 329000,
+  "calculated_total": 329000,
+  "conflict_detected": false,
+  "source": "receipt-12.txt"
+}

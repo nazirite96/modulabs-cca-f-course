@@ -1,0 +1,260 @@
+{
+  "description": "다온상점 고객지원 실습용 가상 주문 데이터입니다. 금액 단위는 원이고, 모든 주문은 무료 배송입니다.",
+  "orders": [
+    {
+      "order_id": "DA-20261101-0003",
+      "customer_id": "C1001",
+      "order_date": "2026-11-01",
+      "delivered_date": "2026-11-04",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "무선 전기주전자",
+          "quantity": 1,
+          "unit_price": 39000
+        },
+        {
+          "name": "머그컵 2개 세트",
+          "quantity": 1,
+          "unit_price": 18000
+        }
+      ],
+      "total": 57000
+    },
+    {
+      "order_id": "DA-20261102-0011",
+      "customer_id": "C1002",
+      "order_date": "2026-11-02",
+      "delivered_date": "2026-11-05",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "공기청정기",
+          "quantity": 1,
+          "unit_price": 459000
+        }
+      ],
+      "total": 459000
+    },
+    {
+      "order_id": "DA-20261103-0012",
+      "customer_id": "C1003",
+      "order_date": "2026-11-03",
+      "delivered_date": "2026-11-06",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "무선 이어폰",
+          "quantity": 1,
+          "unit_price": 89000
+        },
+        {
+          "name": "이어폰 케이스",
+          "quantity": 1,
+          "unit_price": 12000
+        }
+      ],
+      "total": 101000
+    },
+    {
+      "order_id": "DA-20261104-0020",
+      "customer_id": "C1001",
+      "order_date": "2026-11-04",
+      "delivered_date": null,
+      "status": "shipping",
+      "items": [
+        {
+          "name": "캠핑 의자",
+          "quantity": 2,
+          "unit_price": 34000
+        }
+      ],
+      "total": 68000
+    },
+    {
+      "order_id": "DA-20261105-0007",
+      "customer_id": "C1004",
+      "order_date": "2026-11-05",
+      "delivered_date": "2026-11-08",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "전기밥솥",
+          "quantity": 1,
+          "unit_price": 389000
+        }
+      ],
+      "total": 389000
+    },
+    {
+      "order_id": "DA-20261106-0015",
+      "customer_id": "C1005",
+      "order_date": "2026-11-06",
+      "delivered_date": "2026-11-09",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "요가 매트",
+          "quantity": 1,
+          "unit_price": 29000
+        },
+        {
+          "name": "폼롤러",
+          "quantity": 1,
+          "unit_price": 19000
+        }
+      ],
+      "total": 48000
+    },
+    {
+      "order_id": "DA-20261107-0002",
+      "customer_id": "C1006",
+      "order_date": "2026-11-07",
+      "delivered_date": null,
+      "status": "cancelled",
+      "items": [
+        {
+          "name": "블루투스 스피커",
+          "quantity": 1,
+          "unit_price": 79000
+        }
+      ],
+      "total": 79000
+    },
+    {
+      "order_id": "DA-20261108-0009",
+      "customer_id": "C1002",
+      "order_date": "2026-11-08",
+      "delivered_date": "2026-11-11",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "원목 도마",
+          "quantity": 1,
+          "unit_price": 27000
+        },
+        {
+          "name": "칼 세트",
+          "quantity": 1,
+          "unit_price": 64000
+        }
+      ],
+      "total": 91000
+    },
+    {
+      "order_id": "DA-20261109-0013",
+      "customer_id": "C1007",
+      "order_date": "2026-11-09",
+      "delivered_date": null,
+      "status": "received",
+      "items": [
+        {
+          "name": "로봇청소기",
+          "quantity": 1,
+          "unit_price": 649000
+        }
+      ],
+      "total": 649000
+    },
+    {
+      "order_id": "DA-20261110-0004",
+      "customer_id": "C1003",
+      "order_date": "2026-11-10",
+      "delivered_date": "2026-11-13",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "겨울 이불",
+          "quantity": 1,
+          "unit_price": 129000
+        },
+        {
+          "name": "베개 커버",
+          "quantity": 2,
+          "unit_price": 15000
+        }
+      ],
+      "total": 159000
+    },
+    {
+      "order_id": "DA-20261111-0018",
+      "customer_id": "C1008",
+      "order_date": "2026-11-11",
+      "delivered_date": null,
+      "status": "shipping",
+      "items": [
+        {
+          "name": "가습기",
+          "quantity": 1,
+          "unit_price": 69000
+        }
+      ],
+      "total": 69000
+    },
+    {
+      "order_id": "DA-20261112-0006",
+      "customer_id": "C1004",
+      "order_date": "2026-11-12",
+      "delivered_date": "2026-11-15",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "노트북 거치대",
+          "quantity": 1,
+          "unit_price": 45000
+        },
+        {
+          "name": "무선 마우스",
+          "quantity": 1,
+          "unit_price": 32000
+        }
+      ],
+      "total": 77000
+    },
+    {
+      "order_id": "DA-20261113-0010",
+      "customer_id": "C1005",
+      "order_date": "2026-11-13",
+      "delivered_date": "2026-11-16",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "커피 머신",
+          "quantity": 1,
+          "unit_price": 329000
+        }
+      ],
+      "total": 329000
+    },
+    {
+      "order_id": "DA-20261114-0001",
+      "customer_id": "C1006",
+      "order_date": "2026-11-14",
+      "delivered_date": null,
+      "status": "shipping",
+      "items": [
+        {
+          "name": "텀블러",
+          "quantity": 3,
+          "unit_price": 21000
+        }
+      ],
+      "total": 63000
+    },
+    {
+      "order_id": "DA-20261115-0016",
+      "customer_id": "C1007",
+      "order_date": "2026-11-15",
+      "delivered_date": "2026-11-18",
+      "status": "delivered",
+      "items": [
+        {
+          "name": "운동화",
+          "quantity": 1,
+          "unit_price": 119000
+        }
+      ],
+      "total": 119000
+    }
+  ]
+}

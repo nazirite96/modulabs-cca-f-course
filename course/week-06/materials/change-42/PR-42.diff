@@ -1,0 +1,90 @@
+diff -u a/src/common/dates.py b/src/common/dates.py
+--- a/src/common/dates.py
++++ b/src/common/dates.py
+@@ -47,6 +47,7 @@
+ def is_within_days(start, end, limit):
+     """end가 start로부터 limit일 이내인지 확인합니다.
+ 
++    start 다음 날을 1일째로 세고, limit일째 되는 날까지 이내로 봅니다.
+     이내이면 True를, 기간을 벗어났거나 end가 start보다 앞서면 False를 돌려줍니다.
+     """
+-    return 0 <= days_between(start, end) < limit
++    return 0 <= days_between(start, end) <= limit
+diff -u a/src/api/orders.py b/src/api/orders.py
+--- a/src/api/orders.py
++++ b/src/api/orders.py
+@@ -50,7 +50,7 @@
+         "order_date": to_display_date(order["order_date"]),
+         "delivered_date": to_display_date(order.get("delivered_date")),
+         "items": [summarize_item(item) for item in order["items"]],
+-        "total": order["total"],
++        "order_total": order["total"],
+     }
+ 
+ 
+diff -u a/src/api/refunds.py b/src/api/refunds.py
+--- a/src/api/refunds.py
++++ b/src/api/refunds.py
+@@ -8,8 +8,12 @@
+ from src.common.money import format_won
+ 
+ # 배송 완료일로부터 환불을 신청할 수 있는 기간(일)입니다.
+-REFUND_WINDOW_DAYS = 14
++# 배송 완료 다음 날부터 세어 14일째 되는 날까지 받으려고 하루를 더합니다.
++REFUND_WINDOW_DAYS = 15
+ 
++# 이 금액부터는 고객지원 팀장의 승인을 받은 뒤에 환불합니다.
++REFUND_APPROVAL_LIMIT = 300000
++
+ # 환불 처리 결과에 처리 날짜를 적을 때 쓰는 형식입니다.
+ PROCESSED_DATE_FORMAT = "%m/%d/%Y"
+ 
+@@ -51,24 +55,26 @@
+     """환불 요청 한 건을 처리하고 처리 결과를 돌려줍니다.
+ 
+     today에는 환불을 신청한 날짜를 넣습니다. 주문을 찾지 못하거나 조건에 맞지 않으면
+-    RefundError를 일으킵니다.
++    RefundError를 일으킵니다. 승인 한도 이상의 환불은 승인 대기로 기록합니다.
+     """
+     order = get_order(order_id)
+     if order is None:
+         raise RefundError("주문을 찾을 수 없습니다: {}".format(order_id))
++    if amount >= REFUND_APPROVAL_LIMIT:
++        return record_refund(order_id, amount, reason, today, status="pending_approval")
+     check_refund_eligibility(order, today)
+     validate_refund_amount(order, amount)
+     return record_refund(order_id, amount, reason, today)
+ 
+ 
+-def record_refund(order_id, amount, reason, today):
++def record_refund(order_id, amount, reason, today, status="approved"):
+     """처리한 환불을 기록에 추가하고, 추가한 기록을 돌려줍니다."""
+     record = {
+         "refund_id": "RF-{:04d}".format(len(_refund_log) + 1),
+         "order_id": order_id,
+         "amount": amount,
+         "reason": reason,
+-        "status": "approved",
++        "status": status,
+         "processed_at": parse_date(today).strftime(PROCESSED_DATE_FORMAT),
+     }
+     _refund_log.append(record)
+diff -u a/tests/test_refunds.py b/tests/test_refunds.py
+--- a/tests/test_refunds.py
++++ b/tests/test_refunds.py
+@@ -57,6 +57,15 @@
+             self.fail("14일째 되는 날의 환불 신청이 거절되었습니다: {}".format(error))
+         self.assertEqual(record["status"], "approved")
+ 
++    def test_refund_over_limit_waits_for_approval(self):
++        """승인 한도를 넘는 환불은 바로 승인하지 않고 팀장 승인 대기로 기록합니다."""
++        record = process_refund("DA-20261105-0007", 389000, "제품 불량", "2026-11-12")
++        self.assertEqual(record["status"], "pending_approval")
+ 
++    def test_refund_at_limit_waits_for_approval(self):
++        """300,000원짜리 환불도 팀장 승인 대기로 기록합니다."""
++        process_refund("DA-20261102-0011", 300000, "단순 변심", "2026-11-12")
++
++
+ if __name__ == "__main__":
+     unittest.main()

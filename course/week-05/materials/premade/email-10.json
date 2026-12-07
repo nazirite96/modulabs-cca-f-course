@@ -1,0 +1,35 @@
+{
+  "document_type": "order_email",
+  "document_type_detail": "주문 접수 안내 이메일 (제목: [다온상점] 주문이 접수되었습니다)",
+  "order_id": "DA-20261021-0008",
+  "order_date": "2026-10-21",
+  "customer_name": null,
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "커피 원두 1kg x2",
+      "line_type": "product",
+      "amount": 48000
+    },
+    {
+      "description": "드립 포트 x1",
+      "line_type": "product",
+      "amount": 36000
+    },
+    {
+      "description": "배송비",
+      "line_type": "shipping_fee",
+      "amount": 3000
+    },
+    {
+      "description": "신규 회원 쿠폰 할인",
+      "line_type": "discount",
+      "amount": -5000
+    }
+  ],
+  "stated_total": 87000,
+  "calculated_total": 82000,
+  "conflict_detected": true,
+  "source": "email-10.txt"
+}

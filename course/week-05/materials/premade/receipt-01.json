@@ -1,0 +1,25 @@
+{
+  "document_type": "receipt",
+  "document_type_detail": "다온상점 영수증",
+  "order_id": "DA-20261101-0003",
+  "order_date": "2026-11-01",
+  "customer_name": null,
+  "payment_method": "card",
+  "payment_method_detail": "신용카드",
+  "line_items": [
+    {
+      "description": "무선 전기주전자 1개",
+      "line_type": "product",
+      "amount": 39000
+    },
+    {
+      "description": "머그컵 2개 세트 1개",
+      "line_type": "product",
+      "amount": 18000
+    }
+  ],
+  "stated_total": 57000,
+  "calculated_total": 57000,
+  "conflict_detected": false,
+  "source": "receipt-01.txt"
+}

@@ -1,0 +1,17 @@
+# 파이썬이 실행 중에 만드는 캐시 파일
+__pycache__/
+*.pyc
+
+# 운영체제와 편집기가 만드는 파일
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 가상 환경
+.venv/
+venv/
+
+# 실습 중에 만드는 임시 출력
+output/
+*.log

@@ -1,0 +1,25 @@
+{
+  "document_type": "order_email",
+  "document_type_detail": "[다온상점] 결제가 완료되었습니다 (결제 완료 안내 이메일)",
+  "order_id": "DA-20261112-0006",
+  "order_date": "11/12/2026",
+  "customer_name": "이서아",
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "노트북 거치대 x1",
+      "line_type": "product",
+      "amount": 45000
+    },
+    {
+      "description": "무선 마우스 x1",
+      "line_type": "product",
+      "amount": 32000
+    }
+  ],
+  "stated_total": 77000,
+  "calculated_total": 77000,
+  "conflict_detected": false,
+  "source": "email-08.txt"
+}

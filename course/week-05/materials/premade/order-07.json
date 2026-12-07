@@ -1,0 +1,25 @@
+{
+  "document_type": "order_form",
+  "document_type_detail": "다온상점 주문서",
+  "order_id": "DA-20261110-0004",
+  "order_date": "2026-11-10",
+  "customer_name": "박도윤",
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "겨울 이불",
+      "line_type": "product",
+      "amount": 129000
+    },
+    {
+      "description": "베개 커버",
+      "line_type": "product",
+      "amount": 30000
+    }
+  ],
+  "stated_total": 169000,
+  "calculated_total": 159000,
+  "conflict_detected": true,
+  "source": "order-07.txt"
+}

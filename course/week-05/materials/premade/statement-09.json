@@ -1,0 +1,20 @@
+{
+  "document_type": "statement",
+  "document_type_detail": "다온상점 거래명세서",
+  "order_id": "DA-20261115-0016",
+  "order_date": "2026-11-15",
+  "customer_name": null,
+  "payment_method": null,
+  "payment_method_detail": null,
+  "line_items": [
+    {
+      "description": "운동화 (1)",
+      "line_type": "product",
+      "amount": 119000
+    }
+  ],
+  "stated_total": 119000,
+  "calculated_total": 119000,
+  "conflict_detected": false,
+  "source": "statement-09.txt"
+}

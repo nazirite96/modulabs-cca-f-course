@@ -1,0 +1,69 @@
+{
+  "description": "다온상점 고객지원 실습용 가상 고객 데이터입니다. 실제 인물과 관계가 없습니다.",
+  "customers": [
+    {
+      "customer_id": "C1001",
+      "name": "한가람",
+      "phone": "010-0000-1001",
+      "email": "user1001@example.com",
+      "region": "서울특별시",
+      "joined_at": "2025-01-15"
+    },
+    {
+      "customer_id": "C1002",
+      "name": "윤솔비",
+      "phone": "010-0000-1002",
+      "email": "user1002@example.com",
+      "region": "부산광역시",
+      "joined_at": "2025-02-15"
+    },
+    {
+      "customer_id": "C1003",
+      "name": "박도윤",
+      "phone": "010-0000-1003",
+      "email": "user1003@example.com",
+      "region": "대전광역시",
+      "joined_at": "2025-03-15"
+    },
+    {
+      "customer_id": "C1004",
+      "name": "이서아",
+      "phone": "010-0000-1004",
+      "email": "user1004@example.com",
+      "region": "경기도",
+      "joined_at": "2025-04-15"
+    },
+    {
+      "customer_id": "C1005",
+      "name": "최민재",
+      "phone": "010-0000-1005",
+      "email": "user1005@example.com",
+      "region": "인천광역시",
+      "joined_at": "2025-05-15"
+    },
+    {
+      "customer_id": "C1006",
+      "name": "정하린",
+      "phone": "010-0000-1006",
+      "email": "user1006@example.com",
+      "region": "광주광역시",
+      "joined_at": "2025-06-15"
+    },
+    {
+      "customer_id": "C1007",
+      "name": "강태오",
+      "phone": "010-0000-1007",
+      "email": "user1007@example.com",
+      "region": "대구광역시",
+      "joined_at": "2025-07-15"
+    },
+    {
+      "customer_id": "C1008",
+      "name": "오지유",
+      "phone": "010-0000-1008",
+      "email": "user1008@example.com",
+      "region": "강원특별자치도",
+      "joined_at": "2025-08-15"
+    }
+  ]
+}
