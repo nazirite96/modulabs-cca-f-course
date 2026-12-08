@@ -64,7 +64,7 @@ python3 -m unittest discover -s tests
 
 ### Claude Code 시작과 권한 모드 확인
 
-이 실습에서는 Claude가 어떤 행동을 하려는지 승인 질문을 하나씩 읽으며 확인합니다. 그래서 Claude Code를 그냥 `claude`로 시작하지 않고 작업 폴더에서 아래 명령으로 시작합니다. 이 명령을 쓰면 Claude Code가 manual 모드로 시작합니다. 이 모드에서는 파일을 편집하거나 대부분의 셸 명령을 실행하기 전에 승인을 요청합니다. 실습 도중에 `/exit`로 끝내고 다시 시작할 때에도 매번 이 명령을 씁니다.
+이 실습에서는 Claude가 어떤 행동을 하려는지 승인 질문을 하나씩 읽으며 확인하므로 Claude Code를 그냥 `claude`로 시작하지 않고 작업 폴더에서 아래 명령으로 시작합니다. 이 명령을 쓰면 Claude Code가 manual 모드로 시작합니다. 이 모드에서는 파일을 편집하거나 대부분의 셸 명령을 실행하기 전에 승인을 요청합니다. 실습 도중에 `/exit`로 끝내고 다시 시작할 때에도 매번 이 명령을 씁니다.
 
 ```
 claude --permission-mode default
@@ -78,7 +78,7 @@ claude --permission-mode default
 
 ### 승인 질문에 답하는 방법
 
-manual 모드에서 Claude Code는 실행하기 전에 묻는 행동과 묻지 않고 실행하는 행동을 나눕니다. 파일을 읽는 도구와, `grep`, `find`, `cat`, `ls`처럼 내용을 보기만 하는 셸 명령은 Claude Code가 미리 정해 둔 읽기 전용 명령에 들어 있어서 승인 질문 없이 실행됩니다. 스크립트나 프로그램을 실행하는 명령처럼 무엇이든 할 수 있는 셸 명령과 파일을 만들거나 고치는 행동은 실행 전에 화면 아래에 승인 질문을 띄웁니다. 질문의 제목(예: `Bash command`)과 그 아래의 명령을 읽고 번호로 답합니다. 이 실습에서는 1단계에서 한 번 나오고 2~4단계에서는 검색 명령의 모양에 따라 나올 수도 있습니다.
+manual 모드에서 Claude Code는 실행하기 전에 묻는 행동과 묻지 않고 실행하는 행동을 나눕니다. 파일을 읽는 도구와, `grep`, `find`, `cat`, `ls`처럼 내용을 보기만 하는 셸 명령은 Claude Code가 미리 정해 둔 읽기 전용 명령에 들어 있어서 승인 질문 없이 실행됩니다. 파일을 만들거나 고치는 행동은 실행 전에 화면 아래에 승인 질문을 띄웁니다. 스크립트나 프로그램을 실행하는 명령처럼 무엇이든 할 수 있는 셸 명령도 마찬가지입니다. 질문의 제목(예: `Bash command`)과 그 아래의 명령을 읽고 번호로 답합니다. 이 실습에서는 1단계에서 한 번 나오고 2~4단계에서는 검색 명령의 모양에 따라 나올 수도 있습니다.
 
 - 안내서에서 실행하도록 안내한 명령이면 `1. Yes`를 고릅니다.
 - 2~4단계에서 질문이 나오면 명령을 읽습니다. 명령이 `grep`, `find`, `cat`, `ls`, `sed -n`처럼 파일을 보여 주기만 하는 명령으로 이루어져 있고 실습 폴더 안(`.`이나 `src/` 같은 경로)만 다루면 `1. Yes`를 고릅니다.
@@ -144,7 +144,7 @@ Set-Location "$HOME\cca-lab"; Remove-Item -Recurse -Force lab-1-1; Copy-Item -Re
 
 **예상 결과**: `Settings  Status  Config  Usage  Stats` 탭이 있는 화면이 열리고, Status 탭에 `Version:`, `Login method:`, `Model:` 줄이 보입니다. Claude Code 2.1.318의 Team 계정에서는 `Login method:` 줄에 `Claude Team account`가 표시되었습니다. 이 실습에서는 `Version`, `Login method`, `Model`의 세 줄만 봅니다. 그 밖에 `Session ID`, `Setting sources`, `MCP servers: ... need auth`, `Auto mode server: Disabled` 같은 줄이 함께 나올 수 있는데, 이 줄들은 계정과 조직 설정에 따라 다르며 실습에 영향을 주지 않습니다. 이메일과 조직 이름도 보이므로, 화면을 다른 사람과 공유할 때는 주의합니다.
 
-**확인 방법**: `Login method:`가 Team 계정이 아니면 강사에게 알립니다. `Esc`를 눌러 화면을 닫은 뒤 아래 명령을 입력합니다. `/usage`는 구독 계정의 사용량 한도 가운데 얼마를 썼는지 보여 주는 명령입니다.
+**확인 방법**: `Login method:`가 Team 계정이 아니면 강사에게 알립니다. `Esc`를 눌러 화면을 닫은 뒤 아래 명령을 입력합니다. `/usage` 명령은 구독 계정의 사용량 한도 가운데 얼마를 썼는지 보여 줍니다.
 
 ```
 /usage

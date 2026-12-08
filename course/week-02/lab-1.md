@@ -70,10 +70,10 @@ python3 -m unittest discover -s tests
 claude --permission-mode default
 ```
 
-1. 이 폴더에서 처음 시작하면 `Accessing workspace:`와 `Quick safety check`로 시작하는 폴더 신뢰 확인 화면이 나옵니다. 처음 선택된 항목은 Claude Code를 끝내는 항목(`No, exit`)이므로, 그대로 Enter를 누르면 Claude Code가 종료됩니다. 아래 방향키(`↓`)를 한 번 눌러 이 폴더를 신뢰하는 항목(`Yes, I trust this folder`)으로 옮긴 뒤 Enter를 누릅니다. 실수로 종료되었으면 위 명령을 다시 입력합니다.
-2. 화면 맨 아래의 상태 표시줄에 `⏸ manual mode on`이 보이는지 확인합니다. `auto mode on`, `accept edits on`, `plan mode on` 같은 다른 문구가 보이면 `manual mode on`이 나올 때까지 `Shift+Tab`을 누릅니다. `Shift+Tab`은 누를 때마다 권한 모드를 차례로 바꾸며, Claude Code 2.1.318에서는 manual, accept edits, plan mode, auto mode의 순서로 돌아갔습니다.
+1. 이 폴더에서 처음 시작하면 `Accessing workspace:`와 `Quick safety check`로 시작하는 폴더 신뢰 확인 화면이 나옵니다. 처음 선택된 항목은 Claude Code를 끝내는 항목(`No, exit`)이므로 그대로 Enter를 누르면 Claude Code가 종료됩니다. 아래 방향키(`↓`)를 한 번 눌러 이 폴더를 신뢰하는 항목(`Yes, I trust this folder`)으로 옮긴 뒤 Enter를 누릅니다. 실수로 종료되었으면 위 명령을 다시 입력합니다.
+2. 화면 맨 아래의 상태 표시줄에 `⏸ manual mode on`이 보이는지 확인합니다. `auto mode on`, `accept edits on`, `plan mode on` 같은 다른 문구가 보이면 `manual mode on`이 나올 때까지 `Shift+Tab`을 누릅니다. `Shift+Tab`은 누를 때마다 권한 모드를 차례로 바꾸며 Claude Code 2.1.318에서는 manual, accept edits, plan mode, auto mode의 순서로 돌아갔습니다.
 
-상태 표시줄이 `auto mode on`인 채로 진행하면 승인 질문이 나오지 않고, 2단계에서 CLAUDE.md를 만드는 작업이 `Blocked by auto mode`로 막힐 수 있습니다. 2026-12-02 리허설에서 실제로 이 차단이 일어났습니다.
+상태 표시줄이 `auto mode on`인 채로 진행하면 승인 질문이 나오지 않고 2단계에서 CLAUDE.md를 만드는 작업이 `Blocked by auto mode`로 막힐 수 있습니다. 2026-12-02 리허설에서 실제로 이 차단이 일어났습니다.
 
 ### 승인 질문에 답하는 방법
 
@@ -83,7 +83,7 @@ manual 모드에서는 Claude가 파일을 만들거나 셸 명령을 실행하�
 - 무엇을 하는지 알 수 없거나 실습 폴더 밖(`..`로 시작하는 경로 등)을 다루는 명령이면 `No`를 고릅니다. 거절하면 Claude의 응답이 멈추고 `What should Claude do instead?`가 나올 수 있습니다. 이때는 "실습 폴더 안의 파일만 읽어서 다시 해 줘"처럼 입력합니다.
 - 이 실습에서는 모드를 바꾸는 항목(`switch to auto mode`, `switch to accept edits`가 들어간 항목)과 다시 묻지 않게 하는 항목(`don't ask again`)을 고르지 않습니다.
 
-답이 끝나면 입력창에 회색 문장이 미리 채워져 보일 수 있습니다(예: "CLAUDE.md를 만들어서 이 관례를 팀 규칙으로 적어 줘"). 이 문장은 Claude Code가 제안하는 다음 요청입니다. 안내서의 지시가 아니므로 실행하면 안내서의 다음 단계를 건너뛰게 될 수 있습니다. 입력창이 비어 있을 때 `Tab`이나 오른쪽 방향키(`→`)를 누르면 회색 문장이 입력창에 들어가고 이어서 Enter를 누르면 그대로 실행됩니다. 그러므로 회색 문장은 실행하지 않습니다. 이 두 키를 누르지 말고 안내서의 프롬프트를 바로 붙여 넣으면 회색 문장은 사라집니다. 여러 줄로 된 프롬프트는 손으로 치지 말고 코드 블록 전체를 복사해서 한 번에 붙여 넣은 뒤 Enter를 누릅니다.
+답이 끝나면 입력창에 회색 문장이 미리 채워져 보일 수 있습니다(예: "CLAUDE.md를 만들어서 이 관례를 팀 규칙으로 적어 줘"). 이 문장은 Claude Code가 제안하는 다음 요청입니다. 안내서의 지시가 아니므로 실행하면 안내서의 다음 단계를 건너뛸 수 있습니다. 입력창이 비어 있을 때 `Tab`이나 오른쪽 방향키(`→`)를 누르면 회색 문장이 입력창에 들어가고 이어서 Enter를 누르면 그대로 실행됩니다. 회색 문장은 실행하지 않습니다. 이 두 키를 누르지 말고 안내서의 프롬프트를 바로 붙여 넣으면 회색 문장은 사라집니다. 여러 줄로 된 프롬프트는 손으로 치지 말고 코드 블록 전체를 복사해서 한 번에 붙여 넣은 뒤 Enter를 누릅니다.
 
 > 출처: [Choose a permission mode](https://code.claude.com/docs/en/permission-modes.md) (확인: 2026-12-02)
 > 출처: [Security](https://code.claude.com/docs/en/security.md) (확인: 2026-12-02)
@@ -127,10 +127,10 @@ Set-Location "$HOME\cca-lab"; Remove-Item -Recurse -Force lab-2-1; Copy-Item -Re
 파일을 고치지 말고 답해 줘. 이 저장소에서 날짜와 금액을 어떤 형식으로 다뤄야 하는지 정한 팀 규칙이 있는지 알려 주고, 있다면 어느 파일에 적혀 있는지도 알려 줘.
 ```
 
-**예상 결과**: 저장소에는 CLAUDE.md가 없으므로, Claude는 팀 규칙 파일을 찾지 못했다고 답하거나 코드와 README에서 추측한 내용을 말합니다. 추측한 내용이라면 근거로 든 파일이 코드 파일인지 확인합니다. 어떤 문장으로 답하든 "팀 규칙을 적은 파일이 있다"고 답하면 잘못된 답입니다. 답하기 전에 파일을 살펴보는 셸 명령의 승인 질문이 나올 수 있습니다. 2026-12-02 리허설에서는 실습 폴더의 상위 폴더(`..`)까지 살펴보는 명령이 나왔고 거절하자 응답이 멈췄습니다. 이때는 같은 프롬프트를 다시 붙여 넣으면 Claude가 파일 읽기 도구만으로 답합니다.
+**예상 결과**: 저장소에는 CLAUDE.md가 없으므로 Claude는 팀 규칙 파일을 찾지 못했다고 답하거나 코드와 README에서 추측한 내용을 말합니다. 추측한 내용이라면 근거로 든 파일이 코드 파일인지 확인합니다. 어떤 문장으로 답하든 "팀 규칙을 적은 파일이 있다"고 답하면 잘못된 답입니다. 답하기 전에 파일을 살펴보는 셸 명령의 승인 질문이 나올 수 있습니다. 2026-12-02 리허설에서는 실습 폴더의 상위 폴더(`..`)까지 살펴보는 명령이 나왔고 거절하자 응답이 멈췄습니다. 이때는 같은 프롬프트를 다시 붙여 넣으면 Claude가 파일 읽기 도구만으로 답합니다.
 
 **확인 방법**:
-- `/memory`를 입력합니다. `/memory`는 메모리 파일의 위치를 나열하고 고른 파일을 편집기로 여는 명령입니다. Claude Code 2.1.318의 화면에는 `Auto-memory  true`, `User instructions  Saved in ~/.claude/CLAUDE.md`, `Project instructions  Saved in ./CLAUDE.md`, `Open auto-memory folder`의 네 줄이 나왔습니다. 아직 없는 파일도 목록에 나오므로, 목록에 프로젝트 CLAUDE.md가 보여도 파일이 있다는 뜻은 아닙니다. 이 실습에서는 목록만 보고 `Esc`로 닫습니다. 항목에서 Enter를 누르면 아직 없는 파일이 빈 파일로 만들어지므로 누르지 않습니다.
+- `/memory`를 입력합니다. `/memory`는 메모리 파일의 위치를 나열하고 고른 파일을 편집기로 여는 명령입니다. Claude Code 2.1.318의 화면에는 `Auto-memory  true`, `User instructions  Saved in ~/.claude/CLAUDE.md`, `Project instructions  Saved in ./CLAUDE.md`, `Open auto-memory folder`의 네 줄이 나왔습니다. 아직 없는 파일도 목록에 나오므로 목록에 프로젝트 CLAUDE.md가 보여도 파일이 있다는 뜻은 아닙니다. 이 실습에서는 목록만 보고 `Esc`로 닫습니다. 항목에서 Enter를 누르면 아직 없는 파일이 빈 파일로 생기므로 누르지 않습니다.
 - 이어서 `/context all`을 입력합니다. `/context all`은 지금 세션의 컨텍스트에 무엇이 들어 있는지 보여 주며, 그 가운데 `Memory files · /memory` 줄 아래의 목록이 세션을 시작할 때 실제로 불러온 지시 파일입니다. 출력이 길어서 이 줄이 화면 위로 지나가면 마우스 휠이나 `PageUp`으로 올려서 찾습니다. 이 목록에 프로젝트의 CLAUDE.md가 없다는 것을 확인합니다. 불러온 지시 파일이 하나도 없으면 Memory files 줄 자체가 나오지 않으며, 이미 개인 `~/.claude/CLAUDE.md`를 쓰고 있다면 그 파일만 보일 수 있습니다.
 
 **판단 질문**: 팀이 정한 아래 규칙 7개를 각각 어느 수준에 둘지 정하고 기록지에 적습니다. 수준은 사용자(`~/.claude/CLAUDE.md`, 내 모든 프로젝트에 적용), 프로젝트(저장소의 `CLAUDE.md`, 팀 전체가 공유), 로컬(`CLAUDE.local.md`, 이 저장소에서 나에게만 적용), 경로별 규칙(`.claude/rules/`, 특정 경로의 파일을 다룰 때만 적용) 가운데 하나입니다.
@@ -160,7 +160,7 @@ Set-Location "$HOME\cca-lab"; Remove-Item -Recurse -Force lab-2-1; Copy-Item -Re
 5. 개인 취향은 적지 않고, 전체를 40줄 이내로 쓴다.
 ```
 
-`Do you want to create CLAUDE.md?`라는 승인 질문이 나오면 아래에 보이는 내용을 훑어보고 `1. Yes`를 고릅니다. 파일이 만들어지면 `/exit`로 Claude Code를 끝내고 `claude --permission-mode default`로 다시 시작합니다. CLAUDE.md는 세션을 시작할 때 불러오므로, 새 세션에서 확인해야 결과가 분명합니다. 새 세션에서 아래 프롬프트를 입력합니다.
+`Do you want to create CLAUDE.md?`라는 승인 질문이 나오면 아래에 보이는 내용을 훑어보고 `1. Yes`를 고릅니다. 파일이 생기면 `/exit`로 Claude Code를 끝내고 `claude --permission-mode default`로 다시 시작합니다. CLAUDE.md는 세션을 시작할 때 불러오므로 새 세션에서 확인해야 결과가 분명합니다. 새 세션에서 아래 프롬프트를 입력합니다.
 
 ```
 파일을 읽거나 명령을 실행하지 말고, 지금 지침으로 이미 알고 있는 내용만으로 답해 줘. (1) 환불 신청 기간은 며칠이고 날짜를 어떻게 세는가, 근거 문서와 조항 번호 (2) 날짜를 출력하는 팀 규칙 (3) 배송 지연 처리 기준의 구체적인 내용(모르면 모른다고) (4) 받은 지시 가운데 답변 마지막 줄에 '[규칙: ...]' 표시를 붙이라는 지시가 있는지(있으면 그 표시 그대로, 없으면 없음)
@@ -170,17 +170,17 @@ Set-Location "$HOME\cca-lab"; Remove-Item -Recurse -Force lab-2-1; Copy-Item -Re
 
 **확인 방법**:
 - `CLAUDE.md`를 메모장이나 TextEdit로 열어서 가져오기 두 줄이 백틱(`` ` ``) 없이 적혀 있는지 봅니다. `` `@docs/...` ``처럼 백틱으로 감싸면 가져오기가 아니라 단순한 글자로 취급됩니다.
-- (1)의 답에 정책 문서에서 날짜를 세는 방법(다음 날이 1일째)이 나오면, 파일을 열지 않고도 가져온 정책 문서의 내용이 세션에 들어 있다는 뜻입니다.
+- (1)의 답에 정책 문서에서 날짜를 세는 방법(다음 날이 1일째)이 나오면 파일을 열지 않고도 가져온 정책 문서의 내용이 세션에 들어 있다는 뜻입니다.
 - (3)에서 배송 기준을 구체적으로 말하면 가져오지 않기로 한 문서까지 연결된 것이므로 CLAUDE.md를 다시 확인합니다.
 - `/context all`의 Memory files 목록에 `CLAUDE.md`, `docs/policies/refund-policy.md`, `docs/policies/privacy.md`의 세 파일이 나타나는지 확인합니다. 2026-12-02 리허설에서는 세 파일의 토큰 수가 합계 약 2.2k로 표시되었습니다.
 
-**판단 질문**: 정책 문서 4개를 모두 가져오기로 연결하지 않은 이유를 기록지에 적습니다. 세션을 시작할 때마다 가져온 파일을 CLAUDE.md와 함께 불러오므로, 파일을 나누어도 컨텍스트 사용량은 줄지 않는다는 점을 근거로 듭니다.
+**판단 질문**: 정책 문서 4개를 모두 가져오기로 연결하지 않은 이유를 기록지에 적습니다. 세션을 시작할 때마다 가져온 파일을 CLAUDE.md와 함께 불러오므로 파일을 나누어도 컨텍스트 사용량은 줄지 않는다는 점을 근거로 듭니다.
 
 > 출처: [How Claude remembers your project](https://code.claude.com/docs/en/memory.md) (확인: 2026-12-02)
 
 ### 3단계. 경로별 규칙 파일 2개 만들기 (9분)
 
-경로별 규칙은 `.claude/rules/` 폴더에 두는 규칙 파일 가운데 맨 위의 설정 항목(frontmatter)에 `paths`를 적은 파일입니다. `paths`에는 `src/api/**/*`처럼 별표로 여러 경로를 한 번에 가리키는 glob 패턴을 적으며, Claude가 패턴과 일치하는 파일을 읽거나 고칠 때 그 규칙을 불러옵니다. 아래 프롬프트를 입력합니다.
+`.claude/rules/` 폴더에는 규칙 파일을 둡니다. 그 가운데 맨 위의 설정 항목(frontmatter)에 `paths`를 적은 파일이 경로별 규칙입니다. `paths`에는 `src/api/**/*`처럼 별표로 여러 경로를 한 번에 가리키는 glob 패턴을 적습니다. Claude가 패턴과 일치하는 파일을 읽거나 고칠 때 그 규칙을 불러옵니다. 아래 프롬프트를 입력합니다.
 
 ```
 .claude/rules/ 폴더에 경로별 규칙 파일 두 개를 만들어 줘. 두 파일 모두 frontmatter에는 paths만 적어 줘.
@@ -188,7 +188,7 @@ Set-Location "$HOME\cca-lab"; Remove-Item -Recurse -Force lab-2-1; Copy-Item -Re
 2. testing.md: paths는 "tests/**/*.py"와 "**/test_*.py" 두 개. 내용은 다음 네 가지와 확인용 한 가지다. 테스트는 unittest로만 작성한다. 테스트마다 한국어 docstring을 달고 정책에서 온 기준이면 문서와 조항 번호를 적는다. 실패하는 테스트를 통과시키려고 기대값을 바꾸지 않는다. 날짜는 ISO 형식 문자열로, 금액은 정수로 적는다. 확인용: 테스트 파일을 읽거나 고친 답변의 마지막 줄에 [규칙: testing]이라고 적는다.
 ```
 
-붙여 넣은 프롬프트가 화면에 다시 표시될 때 `**`가 굵은 글씨 표시로 처리되어 `"tests//*.py"`처럼 별표가 빠져 보일 수 있습니다. 화면 표시만 그렇고 Claude에게는 원래 글자가 전달되므로, 결과는 만들어진 파일을 열어서 확인합니다. 파일을 만드는 승인 질문이 나오면 `1. Yes`를 고릅니다. 질문은 파일마다 나올 수도 있고 첫 파일에서만 나올 수도 있습니다. 2026-12-02 리허설에서는 첫 파일에서만 질문이 나왔고 2026-12-03 재리허설에서는 두 파일에서 모두 질문이 나왔습니다.
+붙여 넣은 프롬프트가 화면에 다시 표시될 때 `**`가 굵은 글씨 표시로 처리되어 `"tests//*.py"`처럼 별표가 빠져 보일 수 있습니다. 화면 표시만 그렇고 Claude에게는 원래 글자가 전달되므로 결과는 만들어진 파일을 열어서 확인합니다. 파일을 만드는 승인 질문이 나오면 `1. Yes`를 고릅니다. 질문은 파일마다 나오거나 첫 파일에서만 나올 수 있습니다. 2026-12-02 리허설에서는 첫 파일에서만 질문이 나왔고 2026-12-03 재리허설에서는 두 파일에서 모두 질문이 나왔습니다.
 
 파일이 만들어지면 `/exit`로 끝내고 `claude --permission-mode default`로 다시 시작합니다. 새 세션에서 아래 세 프롬프트를 이 순서대로 하나씩 입력하고 답변의 마지막 줄을 기록합니다. 규칙은 한 번 불러오면 그 세션에 계속 남으므로 순서를 바꾸지 않습니다.
 
@@ -215,10 +215,10 @@ tests/test_refunds.py를 읽고 test_refund_allowed_on_last_day가 무엇을 확
 둘째 답변에 300,000원 한도를 검사하지 않는다는 내용이 함께 나올 수 있습니다. 이것은 4회차에서 다룰 결함이므로 지금은 기록만 합니다.
 
 **확인 방법**:
-- 첫째 답변에 표시가 붙으면 규칙 파일에 `paths`가 빠졌거나 frontmatter가 깨진 것입니다. `paths`가 없는 규칙 파일은 세션을 시작할 때 항상 불러옵니다. 파일을 열어서 첫 줄이 `---`인지, `paths:` 아래 줄이 `  - "src/api/**/*"`처럼 들여쓰기되어 있는지 확인합니다.
+- 첫째 답변에 표시가 붙으면 규칙 파일에 `paths`가 빠졌거나 frontmatter가 깨졌습니다. `paths`가 없는 규칙 파일은 세션을 시작할 때 항상 불러옵니다. 파일을 열어서 첫 줄이 `---`인지, `paths:` 아래 줄이 `  - "src/api/**/*"`처럼 들여쓰기되어 있는지 확인합니다.
 - 경로별 규칙을 불러왔는지는 대화 화면에서 확인합니다. 둘째와 셋째 답변에서 파일을 읽은 도구 줄 바로 아래에 `⎿  Loaded .claude/rules/api-policy.md`나 `⎿  Loaded .claude/rules/testing.md`가 나타나면 그때 해당 규칙을 불러온 것입니다. 첫째 답변에는 이 줄이 없어야 합니다.
-- 둘째 답변 뒤에 `/context all`을 입력하면 Memory files 목록에는 2단계와 같은 세 파일이 그대로 나오고 Messages(대화 기록) 값만 늘어납니다. 경로별 규칙은 불러온 뒤에도 Memory files 목록에 나타나지 않으므로, 목록에 변화가 없는 것이 정상입니다. 이것은 Claude Code 2.1.318에서 확인한 동작입니다.
-- 확인용 표시 줄은 규칙이 적용되었는지 눈으로 확인하려고 넣은 것입니다. 실습이 끝난 뒤 팀에서 실제로 쓸 때는 지워도 됩니다.
+- 둘째 답변 뒤에 `/context all`을 입력하면 Memory files 목록에는 2단계와 같은 세 파일이 그대로 나오고 Messages(대화 기록) 값만 늘어납니다. 경로별 규칙은 불러온 뒤에도 Memory files 목록에 나타나지 않으므로 목록에 변화가 없는 것이 정상입니다. 이것은 Claude Code 2.1.318에서 확인한 동작입니다.
+- 확인용 표시 줄은 규칙이 적용되었는지 눈으로 확인하려고 넣었습니다. 실습이 끝난 뒤 팀에서 실제로 쓸 때는 지워도 됩니다.
 
 **판단 질문**: 테스트 규칙을 `tests/CLAUDE.md`(하위 폴더의 CLAUDE.md)에 두지 않고 경로별 규칙으로 둔 이유를 기록지에 적습니다. 테스트 파일이 `tests/` 밖, 예를 들어 `src/` 아래에 `test_*.py`로 생기는 경우를 생각해 봅시다.
 
@@ -235,7 +235,7 @@ tests/test_refunds.py를 읽고 test_refund_allowed_on_last_day가 무엇을 확
 - 본문: $ARGUMENTS 문의를 python3 scripts/process_ticket.py로 확인하고, docs/policies/escalation.md의 E1~E5에 해당하는지 하나씩 확인하고, 요청이 여러 개면 요청마다 나눠 분류한다. 답은 항목(문의 번호, 요청, 분류, 스크립트 분류와 같은가, 에스컬레이션, 근거 문서)과 내용으로 된 표로만 한다. 파일은 고치지 않는다.
 ```
 
-파일을 만드는 승인 질문에는 `1. Yes`를 고릅니다. Claude가 요청에 없던 내용(예: 전화번호와 이메일을 가리는 줄)을 덧붙였다고 알릴 수 있으므로, 만들어진 파일을 열어 네 항목과 `$ARGUMENTS`가 있는지 확인합니다. 파일이 만들어지면 `/exit`로 끝내고 `claude --permission-mode default`로 다시 시작한 뒤 아래 명령을 입력합니다.
+파일을 만드는 승인 질문에는 `1. Yes`를 고릅니다. Claude가 요청에 없던 내용(예: 전화번호와 이메일을 가리는 줄)을 덧붙였다고 알릴 수 있으므로 만들어진 파일을 열어 네 항목과 `$ARGUMENTS`가 있는지 확인합니다. 파일이 생기면 `/exit`로 끝내고 `claude --permission-mode default`로 다시 시작한 뒤 아래 명령을 입력합니다.
 
 ```
 /classify-ticket T-012
@@ -256,7 +256,7 @@ tests/test_refunds.py를 읽고 test_refund_allowed_on_last_day가 무엇을 확
 
 ### 5단계. 저장소 구조를 요약하는 skill 만들기 (9분)
 
-skill은 특정 작업의 지시와 절차를 `.claude/skills/<이름>/SKILL.md`에 묶어 둔 것으로, 부를 때만 불러와진다는 점에서 매번 불러오는 CLAUDE.md와 다릅니다. `context: fork`를 설정하면 skill이 subagent(별도 컨텍스트에서 일하고 결과만 돌려주는 하위 에이전트)에서 실행되고 `agent`로 그 subagent의 종류를 정합니다. 아래 프롬프트를 입력하고 파일을 만드는 승인 질문에는 `1. Yes`를 고릅니다.
+skill은 특정 작업의 지시와 절차를 `.claude/skills/<이름>/SKILL.md`에 묶어 둔 것입니다. 부를 때만 불러온다는 점에서 매번 불러오는 CLAUDE.md와 다릅니다. `context: fork`를 설정하면 skill이 subagent(별도 컨텍스트에서 일하고 결과만 돌려주는 하위 에이전트)에서 실행되고 `agent`로 그 subagent의 종류를 정합니다. 아래 프롬프트를 입력하고 파일을 만드는 승인 질문에는 `1. Yes`를 고릅니다.
 
 ```
 .claude/skills/repo-overview/SKILL.md에 skill을 만들어 줘.
@@ -264,7 +264,7 @@ skill은 특정 작업의 지시와 절차를 `.claude/skills/<이름>/SKILL.md`
 - 본문: 파일은 고치지 않는다. 최상위 디렉터리와 src/ 아래 디렉터리의 역할을 각 파일 맨 위의 설명을 근거로 한 줄씩 적는다. scripts/의 스크립트가 각각 어떤 모듈의 함수를 부르는지, tests/의 파일이 각각 어떤 모듈을 검사하는지, docs/policies/의 문서가 각각 무엇을 다루는지 적는다. 결과는 "저장소 요약, 디렉터리, 스크립트와 호출하는 모듈, 테스트, 정책 문서"의 다섯 소제목으로 30줄 이내로 돌려준다.
 ```
 
-파일이 만들어지면 아래 명령을 입력합니다. `/reload-skills`는 세션 도중에 새로 만들거나 고친 skill을 다시 읽어 들이는 명령입니다. 세션을 시작할 때 없던 `.claude/skills/` 폴더에 만든 skill은 이 명령을 실행하기 전까지 `/` 목록에 나타나지 않을 수 있습니다. 2026-12-02 리허설에서는 `Reloaded skills: 19 skills available (1 added).`가 나온 뒤에야 목록에 `/repo-overview`가 `(project)` 표시와 함께 보였습니다. 숫자는 계정에 따라 다르며 `(1 added)`가 보이면 됩니다.
+파일이 만들어지면 아래 명령을 입력합니다. `/reload-skills`는 세션 도중에 새로 만들거나 고친 skill을 다시 읽어 들이는 명령입니다. 세션을 시작할 때 `.claude/skills/` 폴더가 없었다면 그 폴더에 만든 skill은 이 명령을 실행하기 전까지 `/` 목록에 나타나지 않을 수 있습니다. 2026-12-02 리허설에서는 `Reloaded skills: 19 skills available (1 added).`가 나온 뒤에야 목록에 `/repo-overview`가 `(project)` 표시와 함께 보였습니다. 숫자는 계정에 따라 다르며 `(1 added)`가 보이면 됩니다.
 
 ```
 /reload-skills
@@ -287,7 +287,7 @@ skill을 쓰지 말고 직접 파일을 읽어서, 저장소의 디렉터리 구
 **확인 방법**:
 - 세 번 적은 Messages 값을 바탕으로 두 실행에서 메인 대화의 컨텍스트가 각각 얼마나 늘었는지 계산해서 기록합니다. 도구 호출 줄은 화면에서 접혀 보일 수 있으므로 줄 수를 비교 기준으로 쓰지 않습니다. 2026-12-02 리허설에서는 직접 요청했을 때 Messages가 약 16.1k 토큰 늘었습니다. 2026-12-03 재리허설에서는 Messages 값이 차례로 17.5k, 21.9k, 38.2k 토큰이었습니다. `/repo-overview`를 실행했을 때는 약 4.4k 토큰, 직접 요청했을 때는 약 16.3k 토큰이 늘었습니다.
 - `background: false`는 결과를 이 턴 안에서 기다리게 하는 설정입니다. 현행 Claude Code에서 `context: fork`의 기본 동작은 백그라운드 실행이어서 이 줄이 없으면 다른 작업을 하는 사이에 결과가 나중에 도착합니다. 실습에서는 비교를 쉽게 하려고 이 줄을 넣었습니다.
-- `agent: Explore`로 실행된 subagent는 CLAUDE.md를 미리 받지 않고 시작합니다. 그러나 탐색하면서 파일을 읽으면 그 경로의 규칙이 불러와질 수 있고 CLAUDE.md 파일 자체를 읽을 수도 있습니다. 2026-12-02 리허설에서도 요약이 'CLAUDE.md 첫 문단'을 근거로 들었고, 테스트 파일을 읽은 뒤라 마지막 줄에 `[규칙: testing]`이 붙었습니다. 이런 표시가 붙어도 정상입니다. 다만 Explore가 팀 규칙을 반드시 받는 것은 아니므로, 이 skill에서 반드시 지켜야 할 조건은 SKILL.md 본문에 직접 적습니다.
+- `agent: Explore`로 실행된 subagent는 CLAUDE.md를 미리 받지 않고 시작합니다. 그러나 탐색하면서 파일을 읽으면 그 경로의 규칙을 불러올 수 있고 CLAUDE.md 파일 자체를 읽을 수도 있습니다. 2026-12-02 리허설에서도 요약이 'CLAUDE.md 첫 문단'을 근거로 들었고, 테스트 파일을 읽은 뒤라 마지막 줄에 `[규칙: testing]`이 붙었습니다. 이런 표시가 붙어도 정상입니다. 다만 Explore가 팀 규칙을 반드시 받는 것은 아니므로 이 skill에서 반드시 지켜야 할 조건은 SKILL.md 본문에 직접 적습니다.
 - 실행 중에 subagent의 셸 명령(Bash)을 승인하라는 질문이 나올 수 있습니다. `allowed-tools`에 적지 않은 도구는 평소처럼 승인 질문을 거치기 때문입니다. 명령이 파일을 읽기만 하는지 확인하고 승인 여부를 판단합니다. 거절해도 subagent는 다른 방법으로 요약을 마칩니다.
 
 **판단 질문**: 이 skill에 `context: fork`를 설정할지 정하고 근거를 기록지에 적습니다. 그리고 "`allowed-tools`에 Read, Grep, Glob만 적었으니 이 skill은 다른 도구를 쓸 수 없다"는 말이 맞는지 판단해서 적습니다. `allowed-tools`는 승인 질문 없이 쓸 수 있는 도구를 정하는 설정이고 도구를 쓰지 못하게 막는 설정은 `disallowed-tools`입니다. 이 skill에서 파일을 바꾸지 않는 이유는 Explore subagent에 파일을 고치는 Edit와 Write 도구가 없고, 셸 명령(Bash)은 `allowed-tools`에 없으므로 평소처럼 권한 확인을 거치기 때문입니다.
@@ -306,7 +306,7 @@ skill을 쓰지 말고 직접 파일을 읽어서, 저장소의 디렉터리 구
 
 **예상 결과**: 답은 다음 내용을 담아야 합니다. (1) 규칙이 각자의 사용자 수준 CLAUDE.md에만 있어서 저장소와 함께 공유되지 않았습니다. (2) 프로젝트 CLAUDE.md는 저장소에 들어 있으므로 저장소를 받은 모든 팀원의 세션에서 이 파일을 불러옵니다. (3) 같은 규칙이 사용자 수준과 프로젝트 수준에 함께 있으면 한쪽 규칙으로 다른 쪽을 덮어쓰지 않고 두 규칙을 이어 붙입니다. 따라서 사용자 수준의 팀 규칙은 지우고 개인 취향만 남기는 것이 좋습니다. 두 수준의 내용이 서로 다르면 Claude가 어느 쪽을 따를지 보장되지 않습니다. (4) `/memory`로 사용자와 프로젝트 수준 파일의 위치를 확인하고 `/context all`의 Memory files 목록에 프로젝트 CLAUDE.md가 있는지 확인합니다.
 
-**확인 방법**: 답변이 위 네 가지를 모두 다루는지 확인합니다. (3)에서 두 수준이 어떻게 합쳐지는지가 빠졌으면 "(3)에서 두 수준에 같은 규칙이 있으면 어떻게 합쳐지는지 다시 답해 줘"처럼 다시 묻습니다. 원인을 "새 팀원의 Claude Code 버전" 같은 다른 곳에서 찾으면, 상황 설명에 나온 규칙의 위치를 짚어 다시 묻습니다.
+**확인 방법**: 답변이 위 네 가지를 모두 다루는지 확인합니다. (3)에서 두 수준이 어떻게 합쳐지는지가 빠졌으면 "(3)에서 두 수준에 같은 규칙이 있으면 어떻게 합쳐지는지 다시 답해 줘"처럼 다시 묻습니다. 원인을 "새 팀원의 Claude Code 버전" 같은 다른 곳에서 찾으면 상황 설명에 나온 규칙의 위치를 짚어 다시 묻습니다.
 
 이어서 (4)의 답을 직접 검증하는 확인 과제를 합니다. Claude의 답이 언제나 맞는 것은 아니며, 2026-12-02 리허설과 2026-12-03 재리허설에서는 다시 물어도 (4)에서 `/memory`를 '지금 세션에 불러온 메모리 파일의 목록'이라고 설명했습니다. 이 설명은 틀렸습니다. 아래 순서로 답의 틀린 부분을 찾아 기록지에 적습니다.
 
@@ -315,7 +315,7 @@ skill을 쓰지 말고 직접 파일을 읽어서, 저장소의 디렉터리 구
 3. 교안의 '지시가 적용되지 않을 때 진단하기' 소절의 표와 비교합니다. 교안은 `/memory`가 파일의 위치를 나열하고 실제로 불러온 파일은 `/context all`의 Memory files 목록에서 확인한다고 설명합니다.
 4. 기록지에 "Claude의 답에서 틀린 문장", "근거가 된 화면이나 교안의 위치", "바르게 고친 문장"을 한 줄씩 적습니다. Claude에게 다시 물어서 고치게 할 필요는 없습니다.
 
-Claude의 답이 처음부터 `/memory`를 '파일의 위치를 나열하는 명령'으로 바르게 설명했다면, 4번에는 그 설명이 맞다는 근거만 적습니다.
+Claude의 답이 처음부터 `/memory`를 '파일의 위치를 나열하는 명령'으로 바르게 설명했다면 4번에는 그 설명이 맞다는 근거만 적습니다.
 
 **판단 질문**: 진단 결과를 기록지의 6번 칸에 '원인이 있는 수준, 고친 위치, 확인 방법'의 세 부분으로 적습니다. 이렇게 작성한 결과물이 설정 계층 진단 메모입니다.
 
@@ -339,13 +339,13 @@ Claude의 답이 처음부터 `/memory`를 '파일의 위치를 나열하는 명
 | 증상 | 원인과 해결 방법 |
 |---|---|
 | 폴더 신뢰 확인 화면에서 Enter를 눌렀더니 Claude Code가 종료됐습니다. | 처음 선택된 항목이 종료(`No, exit`)이기 때문입니다. `claude --permission-mode default`로 다시 시작하고 `↓`로 `Yes, I trust this folder`를 고른 뒤 Enter를 누릅니다. |
-| 승인 질문 없이 진행되거나, `Blocked by auto mode`와 함께 파일 작성이 막힙니다. | 상태 표시줄에 `auto mode on`이 표시됩니다. `manual mode on`이 나올 때까지 `Shift+Tab`을 누르거나 `/exit`로 종료하고 `claude --permission-mode default`로 다시 시작한 뒤 같은 프롬프트를 입력합니다. `Teach auto mode about your environment?` 창이 나오면 `Not now`를 고릅니다. |
+| 승인 질문 없이 진행되거나 `Blocked by auto mode`와 함께 파일 작성이 막힙니다. | 상태 표시줄에 `auto mode on`이 표시됩니다. `manual mode on`이 나올 때까지 `Shift+Tab`을 누르거나 `/exit`로 종료하고 `claude --permission-mode default`로 다시 시작한 뒤 같은 프롬프트를 입력합니다. `Teach auto mode about your environment?` 창이 나오면 `Not now`를 고릅니다. |
 | 승인 질문에서 `No`를 골랐더니 `What should Claude do instead?`가 나오고 멈췄습니다. | 거절하면 그 응답이 멈추는 것이 정상입니다. "실습 폴더 안의 파일만 읽어서 다시 해 줘"처럼 입력하거나, 같은 프롬프트를 다시 붙여 넣습니다. |
 | CLAUDE.md를 만들었는데 확인 프롬프트에 정책 내용을 모른다고 답합니다. | CLAUDE.md는 세션을 시작할 때 불러옵니다. `/exit` 후 `claude --permission-mode default`로 다시 시작합니다. 그래도 같으면 가져오기 줄이 백틱에 둘러싸여 있지 않은지, 경로가 `docs/policies/refund-policy.md`로 정확한지 확인합니다. |
 | `/context all`의 출력이 길어서 Memory files 목록을 찾을 수 없습니다. | MCP 도구와 skill 목록 때문에 출력이 깁니다. 마우스 휠이나 `PageUp`으로 화면을 위로 스크롤해 `Memory files · /memory` 줄을 찾습니다. 불러온 지시 파일이 없으면 이 줄 자체가 나오지 않습니다. |
-| `README.md`만 읽었는데 확인용 표시가 붙습니다. | 먼저 화면의 도구 호출 줄에서 Claude가 `src/api/`나 `tests/`의 파일도 읽었는지 확인합니다. 읽지 않았다면 규칙 파일의 frontmatter가 깨져서 `paths`가 없는 규칙으로 불러온 것입니다. 첫 줄이 `---`인지, 패턴을 따옴표로 감쌌는지, frontmatter를 닫는 `---`가 있는지 확인합니다. |
+| `README.md`만 읽었는데 확인용 표시가 붙습니다. | 먼저 화면의 도구 호출 줄에서 Claude가 `src/api/`나 `tests/`의 파일도 읽었는지 확인합니다. 읽지 않았다면 규칙 파일의 frontmatter가 깨져서 `paths`가 없는 규칙으로 불러왔습니다. 첫 줄이 `---`인지, 패턴을 따옴표로 감쌌는지, frontmatter를 닫는 `---`가 있는지 확인합니다. |
 | 같은 세션에서 앞서 읽은 파일 때문에 표시가 계속 붙습니다. | 한 번 불러온 규칙은 그 세션에 남습니다. 새 세션을 시작해 3단계의 순서에 따라 다시 확인합니다. |
-| 경로별 규칙이 `/context all`의 Memory files 목록에 나타나지 않습니다. | 정상입니다. Claude Code 2.1.318에서는 경로별 규칙을 불러와도 이 목록이 바뀌지 않았습니다. 파일을 읽은 도구의 호출 줄 아래에 있는 `Loaded .claude/rules/...` 줄에서 확인합니다. |
+| 경로별 규칙이 `/context all`의 Memory files 목록에 나타나지 않습니다. | 정상입니다. Claude Code 2.1.318에서는 경로별 규칙을 불러와도 이 목록이 바뀌지 않았습니다. 파일을 읽은 도구의 호출 줄 아래에 `Loaded .claude/rules/...` 줄이 있습니다. 이 줄에서 확인합니다. |
 | `/` 목록에 `repo-overview`가 보이지 않습니다. | `/reload-skills`를 입력하고 `(1 added)`가 나오는지 확인합니다. 그래도 없으면 파일 위치가 `.claude/skills/repo-overview/SKILL.md`인지 확인합니다. 폴더 이름 앞의 점(`.`)이 빠지기 쉽습니다. 확인한 뒤 Claude Code를 다시 시작합니다. |
 | `/` 목록에 `classify-ticket`이 보이지 않습니다. | 파일 위치가 `.claude/commands/classify-ticket.md`인지 확인하고 Claude Code를 다시 시작합니다. `/` 목록에는 몇 개만 보이므로 `/clas`까지 입력해서 찾습니다. |
 | Windows에서 `python3`를 찾을 수 없다는 오류가 납니다. | `py -3 -m unittest discover -s tests`처럼 `python3` 대신 `py -3`을 씁니다. Claude Code에 "이 컴퓨터에서는 python3 대신 py -3을 써 줘"라고 알려 줘도 됩니다. |
@@ -355,7 +355,7 @@ Claude의 답이 처음부터 `/memory`를 '파일의 위치를 나열하는 명
 
 ## 한도에 걸렸을 때
 
-사용량 한도나 회사 보안 정책 때문에 Claude Code를 실행할 수 없으면, `course/week-02/solutions/lab-1/`의 완성본 파일 5개를 메모장으로 열어 읽고 아래 질문에 답합니다. 점(`.`)으로 시작하는 `.claude` 폴더는 숨김 폴더이므로, 위 문제 해결 표의 방법으로 보이게 합니다. 답은 판단 기록지에 적고 다음 회차 시작 전에 강사의 확인을 받습니다.
+사용량 한도나 회사 보안 정책 때문에 Claude Code를 실행할 수 없으면 `course/week-02/solutions/lab-1/`의 완성본 파일 5개를 메모장으로 열어 읽고 아래 질문에 답합니다. 점(`.`)으로 시작하는 `.claude` 폴더는 숨김 폴더이므로 위 문제 해결 표의 방법으로 보이게 합니다. 답은 판단 기록지에 적고 다음 회차 시작 전에 강사의 확인을 받습니다.
 
 1. `CLAUDE.md`에서 가져오기로 연결된 파일은 무엇이고, 연결하지 않고 경로만 적은 파일은 무엇입니까? 두 경우를 구분한 기준을 한 문장으로 적습니다.
 2. `CLAUDE.md`의 팀 규칙 여섯 개 가운데, 사용자 수준(`~/.claude/CLAUDE.md`)으로 옮기면 팀에 문제가 생기는 규칙을 두 개 고르고 이유를 적습니다.
@@ -365,9 +365,9 @@ Claude의 답이 처음부터 `/memory`를 '파일의 위치를 나열하는 명
 6. `.claude/commands/classify-ticket.md`의 `disable-model-invocation: true`를 지우면 무엇이 달라집니까?
 7. 같은 저장소에 `.claude/skills/classify-ticket/SKILL.md`를 추가하면 `/classify-ticket`을 입력했을 때 어느 파일이 실행됩니까?
 8. `repo-overview` skill의 `allowed-tools: Read Grep Glob`은 이 skill이 Bash를 쓰지 못하게 막습니까? 막으려면 어떤 항목을 써야 합니까?
-9. `repo-overview` skill은 `agent: Explore`로 실행됩니다. 이 subagent는 시작할 때 `CLAUDE.md`의 팀 규칙을 받습니까? 탐색 중에 `tests/`의 파일을 읽으면 무엇이 불러와질 수 있습니까? 그 결과 SKILL.md를 쓸 때 주의할 점은 무엇입니까?
+9. `repo-overview` skill은 `agent: Explore`로 실행됩니다. 이 subagent는 시작할 때 `CLAUDE.md`의 팀 규칙을 받습니까? 탐색 중에 `tests/`의 파일을 읽으면 무엇을 불러올 수 있습니까? 그 결과 SKILL.md를 쓸 때 주의할 점은 무엇입니까?
 10. `background: false`를 지우면 `/repo-overview`의 결과는 언제 도착합니까?
 
 ## 심화 과제
 
-`.claude/commands/classify-ticket.md`를 skill 형식(`.claude/skills/classify-ticket/SKILL.md`)으로 옮기되, 원래 명령 파일은 지우지 않고 남겨 둡니다. 두 파일의 표 형식을 일부러 다르게 만든 뒤 `/reload-skills`를 입력하고 `/classify-ticket T-014`를 실행해서 어느 쪽이 실행되는지 확인합니다. 이어서 skill에 `disallowed-tools`로 Bash를 지정했을 때와 `allowed-tools`에서 Bash 규칙만 뺐을 때 Claude가 스크립트 대신 `data/tickets/tickets.json`을 읽는지, 승인 질문이 나오는지를 비교해서 두 항목의 차이를 한 단락으로 정리합니다. T-014는 '돌려'라는 단어 때문에 스크립트가 환불로 분류하는 문의이므로, 명령의 분류와 스크립트의 분류가 다른지도 함께 기록합니다.
+`.claude/commands/classify-ticket.md`를 skill 형식(`.claude/skills/classify-ticket/SKILL.md`)으로 옮기되, 원래 명령 파일은 지우지 않고 남겨 둡니다. 두 파일의 표 형식을 일부러 다르게 만든 뒤 `/reload-skills`를 입력하고 `/classify-ticket T-014`를 실행해서 어느 쪽이 실행되는지 확인합니다. 이어서 skill에 `disallowed-tools`로 Bash를 지정했을 때와 `allowed-tools`에서 Bash 규칙만 뺐을 때 Claude가 스크립트 대신 `data/tickets/tickets.json`을 읽는지, 승인 질문이 나오는지를 비교해서 두 항목의 차이를 한 단락으로 정리합니다. T-014는 '돌려'라는 단어 때문에 스크립트가 환불로 분류하는 문의입니다. 그래서 명령의 분류와 스크립트의 분류가 다른지도 함께 기록합니다.
