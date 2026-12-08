@@ -51,7 +51,7 @@
 | 권한 모드(permission mode) | Claude가 사람에게 묻지 않고 할 수 있는 행동의 범위를 정하는 설정입니다. manual(`default`), accept edits, plan, auto 등이 있고 `Shift+Tab`이나 `--permission-mode`로 바꿉니다. | 1 |
 | auto mode | 별도의 분류 모델이 행동을 검토하고 위험해 보이지 않는 행동은 승인 질문 없이 실행하는 권한 모드입니다. Claude Code 2.1.283 이상의 대화형 터미널 세션은 이 모드로 시작하며 `claude -p`는 manual로 시작합니다. | 1 |
 | `--resume` | 이전 세션을 ID나 이름으로 지정해서 이어서 진행하는 Claude Code 실행 옵션입니다. 대화 기록을 되살릴 뿐 파일의 상태를 다시 확인하지는 않으므로, 그사이 바뀐 파일은 직접 알려 주어야 합니다. 이름 없이 실행하면 세션 선택 목록이 열립니다. | 1 |
-| `fork_session` | 기존 세션의 한 시점에서 갈라져 나온 새 세션을 만들어, 원래 세션을 건드리지 않고 다른 접근을 시험하는 기능입니다. 시험 가이드는 Agent SDK의 이름으로 이 개념을 설명하며 Claude Code에서는 `--fork-session` 옵션과 `/branch` 명령이 같은 역할을 합니다. 대화만 복사하고 파일은 복사하지 않습니다. | 1 |
+| `fork_session` | 기존 세션의 한 시점에서 갈라져 나온 새 세션을 만들어, 원래 세션을 건드리지 않고 다른 방법을 시험하는 기능입니다. 시험 가이드는 Agent SDK의 이름으로 이 개념을 설명하며 Claude Code에서는 `--fork-session` 옵션과 `/branch` 명령이 같은 역할을 합니다. 대화만 복사하고 파일은 복사하지 않습니다. | 1 |
 | Explore subagent | Claude Code가 기본으로 제공하는 subagent로 코드베이스 검색과 분석에 특화되어 있습니다. 파일을 고치는 Edit, Write 도구는 없지만 셸 명령(Bash)은 쓸 수 있습니다. 긴 탐색 결과를 메인 대화 밖에서 처리하고 요약만 돌려줍니다. 시작할 때 CLAUDE.md를 미리 받지는 않지만 탐색 중에 경로별 규칙을 불러오거나 CLAUDE.md 자체를 읽을 수 있으므로 반드시 지켜야 하는 조건은 위임 지시에 직접 적습니다. | 2 |
 | Claude Code CLI | 터미널에서 `claude` 명령과 옵션으로 Claude Code를 실행하는 방식입니다. 이 과정에서는 세션 재개(`--resume`)와 headless 실행(`-p`)에 사용합니다. | 1 |
 | `-p`, `--print` | Claude Code를 대화 화면 없이 한 번 실행하고 결과를 출력한 뒤 끝내는 옵션입니다. 사람이 입력을 기다리지 않아야 하는 자동화 작업에서 씁니다. | 5 |
@@ -118,7 +118,7 @@
 | Agent 도구(Agent tool) | Claude Code에서 subagent를 부르는 도구입니다. 시험 가이드의 Task 도구에 해당하며 subagent를 부르는 일 자체는 승인 질문을 띄우지 않습니다. 부르지 못하게 하려면 권한의 거부 규칙에 `Agent`를 넣습니다. | 4 |
 | subagent 정의 파일(subagent file) | `.claude/agents/`(프로젝트)나 `~/.claude/agents/`(사용자)에 두는 Markdown 파일입니다. frontmatter에는 `name`, `description`(필수)과 `tools`, `disallowedTools`, `model` 등을 적으며 본문은 그 subagent의 시스템 프롬프트가 됩니다. 현행 문서는 저장하면 몇 초 안에 반영된다고 설명하지만, Claude Code 2.1.318에서 세션 도중에 `.claude/agents/` 폴더를 처음 만들었을 때는 다시 시작해야 반영되었습니다(2026-12-03 관찰). 문서도 새 subagent를 찾지 못하면 다시 시작하라고 안내합니다. | 4 |
 | 위임 지시(delegation prompt) | 코디네이터가 Agent 도구로 subagent에 일을 맡길 때 넘기는 글입니다. fork가 아닌 subagent가 부모에게서 받는 것은 이것뿐이므로 고객 번호, 확인할 질문, 이미 아는 사실, 돌려받을 형식을 직접 적습니다. | 4 |
-| fork subagent | 지금까지의 대화를 통째로 물려받아 시작하는 subagent입니다. 대화 기록 없이 위임 지시만 받는 일반 subagent와 다르며 같은 출발점에서 여러 접근을 시험할 때 씁니다. | 4 |
+| fork subagent | 지금까지의 대화를 통째로 물려받아 시작하는 subagent입니다. 대화 기록 없이 위임 지시만 받는 일반 subagent와 다르며 같은 출발점에서 여러 방법을 시험할 때 씁니다. | 4 |
 | 백그라운드 subagent(background subagent) | 메인 대화와 동시에 실행되는 subagent입니다. 메인 대화에서 부른 subagent는 기본적으로 백그라운드에서 실행되며 작업이 끝나면 완료 알림으로 결과를 받습니다. | 4 |
 | `omitClaudeMd` | subagent 정의에 `true`로 적으면 그 subagent가 사용자, 프로젝트, 로컬 CLAUDE.md 없이 시작하게 하는 항목입니다. 적지 않으면 직접 정의한 subagent는 CLAUDE.md를 불러옵니다. 이 항목을 적어도 조직의 관리형 정책 CLAUDE.md는 불러옵니다. | 4 |
 | 허브 앤드 스포크(hub-and-spoke) | subagent 사이의 모든 연락이 가운데의 코디네이터를 거치는 구조입니다. 정보 흐름을 한곳에서 보고, 오류를 같은 기준으로 처리하며, 각 subagent가 받는 정보를 통제하기 위해 씁니다. | 4 |
