@@ -172,6 +172,15 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .exp ul { padding-left: 18px; margin: 0; }
 .exp li + li { margin-top: 6px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.scope { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: -6px 0 16px; font-size: 15px; }
+.scope select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
+.practice { max-width: 860px; margin: 0 auto; }
+.fb { border-radius: 8px; padding: 12px 14px; margin: 16px 0 12px; }
+.fb.good { background: var(--ok-soft); color: var(--ok); }
+.fb.bad { background: var(--bad-soft); color: var(--bad); }
+.opts-r { margin-bottom: 8px; }
+.exp-h { font-size: 15px; margin: 18px 0 0; }
+.practice .exp { margin-bottom: 20px; }
 
 @media (max-width: 860px) {
   .intro, .exam, .score { grid-template-columns: minmax(0, 1fr); }
@@ -269,6 +278,12 @@ function startTick() {
 }
 
 function renderBar() {
+  if (P) {
+    $timer.hidden = true; $count.hidden = false;
+    const done = P.ids.filter(x => P.checked[x]);
+    $count.textContent = "맞힘 " + done.filter(x => okP(x)).length + " / 푼 문항 " + done.length;
+    return;
+  }
   const live = S && !S.endAt;
   $timer.hidden = !live; $count.hidden = !live;
   if (live) {
@@ -281,6 +296,7 @@ function renderBar() {
 
 function render() {
   renderBar();
+  if (P) return renderPractice();
   if (!S) return renderIntro();
   if (S.endAt) return renderResult();
   if (S.view === "review") return renderReview();
@@ -297,7 +313,7 @@ function renderIntro() {
       ${resume ? `<div class="panel resume"><p>진행 중인 ${esc(MODES[saved.mode].label)}가 있습니다. 남은 시간은 ${fmt(saved.startAt + saved.dur - Date.now())}입니다. 시간은 화면을 닫아 둔 동안에도 흘렀습니다.</p><button class="btn primary" id="resume">이어서 풀기</button></div>` : ""}
       ${lastResult ? `<div class="panel resume"><p>지난번에 본 시험의 결과가 남아 있습니다.</p><button class="btn" id="last">지난 결과 보기</button></div>` : ""}
       <h1>CCA-F 형식 모의고사</h1>
-      <p class="lead">공식 시험과 같은 문항 수와 제한 시간으로 과정 퀴즈 문항을 풉니다. 시험 중에는 정답을 보여 주지 않고, 제출한 뒤에 점수와 도메인별 정답률, 문항별 해설을 보여 줍니다.</p>
+      <p class="lead">공식 시험과 같은 문항 수와 제한 시간으로 과정 퀴즈 문항을 풉니다. 시험 중에는 정답을 보여 주지 않고, 제출한 뒤에 점수와 도메인별 정답률, 문항별 해설을 보여 줍니다. 한 문항씩 풀고 바로 풀이를 보려면 문항별 연습을 고릅니다.</p>
       <div class="facts">
         <div><b>60</b><span>문항</span></div>
         <div><b>120</b><span>분</span></div>
@@ -307,10 +323,19 @@ function renderIntro() {
       <div class="modes" role="radiogroup" aria-label="시험 길이">
         <label class="mode"><input type="radio" name="mode" id="mode-full" value="full" checked><div><b>실전 모의고사: 60문항, 120분</b><span>과정 퀴즈 60문항을 모두 풉니다. 공식 시험의 문항 수, 시간과 같습니다.</span></div></label>
         <label class="mode"><input type="radio" name="mode" id="mode-half" value="half"><div><b>절반 모의고사: 30문항, 60분</b><span>도메인 비중에 맞춰 30문항을 무작위로 뽑습니다(8, 5, 6, 6, 5문항).</span></div></label>
+        <label class="mode"><input type="radio" name="mode" id="mode-practice" value="practice"><div><b>문항별 연습: 시간 제한 없음</b><span>한 문항씩 풀고, 답을 고르면 바로 정답과 보기별 해설을 봅니다. 범위를 도메인이나 회차로 좁힐 수 있습니다.</span></div></label>
+      </div>
+      <div class="scope" id="scope-row" hidden>
+        <label for="scope">연습 범위</label>
+        <select id="scope">
+          <option value="all">전체 ${ITEMS.length}문항</option>
+          ${[1,2,3,4,5].map(d => `<option value="d${d}">도메인 ${d}. ${DOMAINS[d]} (${ITEMS.filter(i => i.domain === d).length}문항)</option>`).join("")}
+          ${[1,2,3,4,5,6].map(w => `<option value="w${w}">${w}회차 퀴즈 (${ITEMS.filter(i => i.week === w).length}문항)</option>`).join("")}
+        </select>
       </div>
       <label class="check"><input type="checkbox" id="shuf" checked> 문항 순서를 섞습니다(끄면 1회차부터 차례대로 나옵니다).</label>
       <button class="btn primary" id="go">시험 시작</button>
-      <p class="note">시작하면 시계가 바로 움직이고 멈출 수 없습니다. 시간이 다 되면 답한 데까지 자동으로 제출됩니다.</p>
+      <p class="note" id="go-note">시작하면 시계가 바로 움직이고 멈출 수 없습니다. 시간이 다 되면 답한 데까지 자동으로 제출됩니다.</p>
     </section>
     <aside class="panel">
       <h2 style="font-size:18px;margin-bottom:12px">시험 규칙</h2>
@@ -327,11 +352,29 @@ function renderIntro() {
       <p class="note">이 모의고사는 Anthropic과 관계가 없는 비공식 연습 도구입니다. 문항은 과정에서 직접 만든 회차별 퀴즈이며 공식 시험 문항이 아닙니다. 공식 시험은 시나리오 6개 가운데 4개를 무작위로 골라 출제하지만, 이 모의고사는 문항마다 자기 상황을 담고 있어서 시나리오 단위로 묶지 않았습니다. 점수는 정답률을 100~1,000점에 비례로 옮긴 추정치이며, 공식 환산 방식은 공개되어 있지 않습니다.</p>
     </aside>
   </div>`;
+  const syncMode = () => {
+    const pr = document.getElementById("mode-practice").checked;
+    document.getElementById("scope-row").hidden = !pr;
+    document.getElementById("go").textContent = pr ? "연습 시작" : "시험 시작";
+    document.getElementById("go-note").textContent = pr
+      ? "답을 고르고 [정답 확인]을 누르면 바로 채점됩니다. 진행 상황은 이 브라우저에 남아서 나중에 이어서 풀 수 있습니다."
+      : "시작하면 시계가 바로 움직이고 멈출 수 없습니다. 시간이 다 되면 답한 데까지 자동으로 제출됩니다.";
+  };
+  app.querySelectorAll('input[name="mode"]').forEach(r => r.onchange = syncMode);
   document.getElementById("go").onclick = () => {
     const mode = document.querySelector('input[name="mode"]:checked').value;
+    if (mode === "practice") { startPractice(document.getElementById("scope").value, document.getElementById("shuf").checked); window.scrollTo(0, 0); return; }
     start(mode, document.getElementById("shuf").checked);
     startTick(); window.scrollTo(0, 0);
   };
+  const ps = loadP();
+  if (ps && ps.cur < ps.ids.length) {
+    const box = document.createElement("div");
+    box.className = "panel resume";
+    box.innerHTML = `<p>풀던 문항별 연습이 있습니다(${esc(ps.label)}, ${ps.ids.filter(x => ps.checked[x]).length} / ${ps.ids.length}문항).</p><button class="btn primary" id="resume-p">연습 이어서 풀기</button>`;
+    app.querySelector(".intro section").prepend(box);
+    document.getElementById("resume-p").onclick = () => { P = ps; render(); window.scrollTo(0, 0); };
+  }
   if (resume) document.getElementById("resume").onclick = () => { S = saved; S.view = "exam"; render(); startTick(); };
   if (lastResult) document.getElementById("last").onclick = () => { S = saved; render(); };
 }
@@ -473,7 +516,117 @@ function ritem(id, i) {
   </details>`;
 }
 
+/* 문항별 연습 */
+const KEY_P = "ccaf-practice-v1";
+let P = null;
+function saveP() { try { localStorage.setItem(KEY_P, JSON.stringify(P)); } catch (e) {} }
+function loadP() { try { return JSON.parse(localStorage.getItem(KEY_P) || "null"); } catch (e) { return null; } }
+function scopeIds(scope) {
+  if (scope === "all") return ITEMS.map(i => i.id);
+  const n = +scope.slice(1);
+  return ITEMS.filter(i => scope[0] === "d" ? i.domain === n : i.week === n).map(i => i.id);
+}
+function scopeLabel(scope) {
+  if (scope === "all") return "전체";
+  const n = +scope.slice(1);
+  return scope[0] === "d" ? "도메인 " + n + ". " + DOMAINS[n] : n + "회차 퀴즈";
+}
+function startPractice(scope, shuf, ids) {
+  const base = ids || scopeIds(scope);
+  P = { scope, shuf, label: ids ? "틀린 문항 다시 풀기" : scopeLabel(scope), ids: shuf ? shuffle(base) : base, cur: 0, picks: {}, checked: {} };
+  saveP(); render();
+}
+function okP(id) { return (P.picks[id] || []).slice().sort().join(",") === byId[id].ans.slice().sort().join(","); }
+function renderPractice() {
+  if (P.cur >= P.ids.length) return renderPracticeEnd();
+  const id = P.ids[P.cur], q = byId[id], sel = P.picks[id] || [], multi = q.need > 1, done = !!P.checked[id];
+  const ok = done && okP(id);
+  app.innerHTML = `
+  <section class="panel practice" aria-labelledby="qtitle">
+    <div class="qhead">
+      <h2 class="qno" id="qtitle">연습 ${P.cur + 1} / ${P.ids.length}</h2>
+      <span class="pick">${multi ? q.need + "개를 고르십시오" : "1개를 고르십시오"}</span>
+      <span class="meta">과업 ${esc(q.task)} · 도메인 ${q.domain} · ${q.week}회차 퀴즈 ${esc(q.id)}</span>
+    </div>
+    <div class="md">${md(q.stem)}</div>
+    ${done ? `
+      <div class="fb ${ok ? "good" : "bad"}" role="status"><b>${ok ? "정답입니다." : "오답입니다."}</b> 정답은 ${q.ans.join(", ")}${multi ? "입니다(두 개 모두 골라야 정답)." : "입니다."}</div>
+      <div class="opts-r">${q.opts.map(o => { const c = q.ans.includes(o.k), m = sel.includes(o.k);
+        return `<div class="ropt${c ? " right" : m ? " wrong" : ""}"><span class="k">${o.k}</span><span class="md">${mdi(o.t)}</span><em>${c && m ? "고른 정답" : c ? "정답" : m ? "고른 답" : ""}</em></div>`; }).join("")}</div>
+      <h3 class="exp-h">풀이</h3>
+      <div class="exp md">${md(q.exp)}</div>`
+    : `<div class="opts" role="${multi ? "group" : "radiogroup"}" aria-labelledby="qtitle">
+        ${q.opts.map(o => `<button class="opt${multi ? " multi" : ""}" role="${multi ? "checkbox" : "radio"}" aria-checked="${sel.includes(o.k)}" data-k="${o.k}"><span class="k">${o.k}</span><span class="t md">${mdi(o.t)}</span></button>`).join("")}
+      </div>`}
+    <div class="nav">
+      <button class="btn" id="p-prev" ${P.cur === 0 ? "disabled" : ""}>이전</button>
+      <button class="btn" id="p-quit">그만 풀기</button>
+      <div class="spacer"></div>
+      ${done ? `<button class="btn primary" id="p-next">${P.cur < P.ids.length - 1 ? "다음 문항" : "결과 보기"}</button>`
+             : `<button class="btn primary" id="p-check" ${sel.length === q.need ? "" : "disabled"}>정답 확인</button>`}
+    </div>
+    <p class="hint"><kbd>A</kbd>~<kbd>E</kbd> 보기 선택 · <kbd>Enter</kbd> 정답 확인과 다음 문항 · <kbd>←</kbd> 이전 문항</p>
+  </section>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => chooseP(b.dataset.k));
+  document.getElementById("p-prev").onclick = () => goP(P.cur - 1);
+  document.getElementById("p-quit").onclick = () => { P.cur = P.ids.length; saveP(); render(); window.scrollTo(0, 0); };
+  const c = document.getElementById("p-check"); if (c) c.onclick = checkP;
+  const n = document.getElementById("p-next"); if (n) n.onclick = () => goP(P.cur + 1);
+}
+function chooseP(k) {
+  const id = P.ids[P.cur], q = byId[id];
+  if (P.checked[id] || !q.opts.some(o => o.k === k)) return;
+  let sel = (P.picks[id] || []).slice();
+  if (q.need === 1) sel = [k];
+  else if (sel.includes(k)) sel = sel.filter(x => x !== k);
+  else { if (sel.length >= q.need) sel.shift(); sel.push(k); }
+  P.picks[id] = sel; saveP(); render();
+}
+function checkP() {
+  const id = P.ids[P.cur];
+  if ((P.picks[id] || []).length !== byId[id].need) return;
+  P.checked[id] = true; saveP(); render();
+  const fb = app.querySelector(".fb"); if (fb) fb.scrollIntoView({ block: "nearest" });
+}
+function goP(i) { if (i < 0) return; P.cur = Math.min(i, P.ids.length); saveP(); render(); window.scrollTo(0, 0); }
+function renderPracticeEnd() {
+  const done = P.ids.filter(x => P.checked[x]), right = done.filter(okP), wrong = done.filter(x => !okP(x));
+  const dom = [1,2,3,4,5].map(d => { const xs = done.filter(x => byId[x].domain === d); return { d, n: xs.length, r: xs.filter(okP).length }; }).filter(o => o.n);
+  app.innerHTML = `
+  <div class="score">
+    <section class="panel">
+      <span class="meta">${esc(P.label)} · 문항별 연습</span>
+      <div class="big">${done.length ? Math.round(100 * right.length / done.length) : 0}<small>%</small></div>
+      <div class="meta">푼 문항 ${done.length} / ${P.ids.length} · 맞힘 ${right.length} · 틀림 ${wrong.length}</div>
+      <div class="actions">
+        ${wrong.length ? `<button class="btn primary" id="p-wrong">틀린 ${wrong.length}문항 다시 풀기</button>` : ""}
+        <button class="btn" id="p-again">같은 범위 새로 풀기</button>
+        <button class="btn" id="p-home">처음 화면</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 style="font-size:18px;margin-bottom:6px">도메인별 정답률</h2>
+      ${dom.length ? dom.map(o => `<div class="drow"><span>${o.d}. ${DOMAINS[o.d]} <span class="meta">(${o.r}/${o.n})</span></span><b>${Math.round(100 * o.r / o.n)}%</b><div class="bar2"><span style="width:${100 * o.r / o.n}%"></span></div></div>`).join("") : `<p class="meta">아직 푼 문항이 없습니다.</p>`}
+    </section>
+  </div>
+  ${wrong.length ? `<section><h2 style="font-size:20px;margin-bottom:12px">틀린 문항의 풀이</h2>${wrong.map(x => {
+      const q = byId[x], sel = P.picks[x] || [];
+      return `<details class="ritem"><summary><span class="mark x">오답</span><b>${esc(q.id)}</b><span class="meta">과업 ${esc(q.task)} · 고른 답 ${sel.join(", ")} · 정답 ${q.ans.join(", ")}</span></summary><div class="body"><div class="md">${md(q.stem)}</div>${q.opts.map(o => { const c = q.ans.includes(o.k), m = sel.includes(o.k); return `<div class="ropt${c ? " right" : m ? " wrong" : ""}"><span class="k">${o.k}</span><span class="md">${mdi(o.t)}</span><em>${c ? "정답" : m ? "고른 답" : ""}</em></div>`; }).join("")}<div class="exp md">${md(q.exp)}</div></div></details>`;
+    }).join("")}</section>` : ""}`;
+  const w = document.getElementById("p-wrong"); if (w) w.onclick = () => { startPractice(P.scope, P.shuf, wrong); window.scrollTo(0, 0); };
+  document.getElementById("p-again").onclick = () => { startPractice(P.scope, P.shuf); window.scrollTo(0, 0); };
+  document.getElementById("p-home").onclick = () => { P = null; try { localStorage.removeItem(KEY_P); } catch (e) {} render(); window.scrollTo(0, 0); };
+}
+
 document.addEventListener("keydown", e => {
+  if (P && P.cur < P.ids.length && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target.closest && e.target.closest("input, textarea, select"))) {
+    const k = e.key.toUpperCase(), id = P.ids[P.cur];
+    if ("ABCDE".includes(k) && k.length === 1) { chooseP(k); e.preventDefault(); }
+    else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button"))) { if (P.checked[id]) goP(P.cur + 1); else checkP(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") goP(P.cur - 1);
+    else if (e.key === "ArrowRight" && P.checked[id]) goP(P.cur + 1);
+    return;
+  }
   if (!S || S.endAt || S.view !== "exam" || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest && e.target.closest("input, textarea")) return;
   const k = e.key.toUpperCase();
