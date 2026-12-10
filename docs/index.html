@@ -121,6 +121,20 @@ button, input { font: inherit; color: inherit; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.bar-link {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+.bar-link:hover { border-color: var(--accent); }
+.bar .menu, .bar-link { white-space: nowrap; flex-shrink: 0; }
+.bar-link + .bar-note { margin-left: 0.75rem; }
 .bar-note {
   margin-left: auto;
   font-size: 0.8rem;
@@ -484,6 +498,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 <header class="bar">
   <button class="menu" id="menu" type="button" aria-controls="side" aria-expanded="false">차례</button>
   <a class="brand" id="brand" href="#">Claude 에이전트 설계 실무 과정</a>
+  <a class="bar-link" href="exam.html">모의고사</a>
   <span class="bar-note">CCA-F 범위 기반 · Anthropic과 관계가 없는 비공식 과정</span>
 </header>
 

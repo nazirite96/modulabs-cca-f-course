@@ -9,6 +9,7 @@
 교안을 회차별로 읽는 화면이 있습니다. 강의 본문에는 핵심 개념을 그린 그림 60장이 함께 들어 있습니다.
 
 - https://nazirite96.github.io/modulabs-cca-f-course/
+- 모의고사: https://nazirite96.github.io/modulabs-cca-f-course/exam.html (과정 퀴즈 60문항을 공식 시험 형식인 60문항, 120분으로 풉니다.)
 
 GitHub에서 마크다운 파일을 바로 열어도 같은 글을 읽을 수 있습니다. 다만 그림은 위 화면에만 있습니다.
 
