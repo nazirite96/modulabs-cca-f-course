@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <style>
 /* 배치: 왼쪽에 과정 전체의 차례를 고정하고, 가운데에 한 단으로 본문을 두며, 오른쪽에 지금 읽는 문서의 소제목을 둡니다.
    화면이 좁아지면 소제목은 본문 위로 올라가고, 차례는 버튼으로 여는 서랍이 됩니다.
@@ -60,17 +60,19 @@
   --dg-node-bd: #F3AEB0;
   --dg-line: #8A8D96;
   --dg-cluster: #F7F8FA;
-  /* 글꼴: 본문은 Noto Sans KR, 숫자 장식은 Archivo, 작은 머리표는 JetBrains Mono, 코드는 한글 폭이 맞는 Nanum Gothic Coding */
+  /* 글꼴: 본문은 Noto Sans KR, 작은 머리표는 JetBrains Mono, 코드는 한글 폭이 맞는 Nanum Gothic Coding */
   --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-latin: "Archivo", "Noto Sans KR", system-ui, sans-serif;
   --font-label: "JetBrains Mono", "Noto Sans KR", ui-monospace, monospace;
   --font-mono: "Nanum Gothic Coding", "D2Coding", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --label-ws: -0.28em;
   --logo: url("data:image/png;base64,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");
   --bar-h: 3.5rem;
 }
 /* 기기가 다크 모드여도 슬라이드처럼 밝은 화면으로 보입니다. 어두운 화면은 html에 data-theme="dark"를 붙일 때만 씁니다. */
 :root[data-theme="dark"] {
+  --red: #FF6B6F;
+  --pink: #5A2A2F;
   --bg: #121318;
   --bg-side: #181A20;
   --fg: #E6E7EB;
@@ -196,9 +198,10 @@ button, input { font: inherit; color: inherit; }
   height: 1.75rem;
   margin-left: 0.4rem;
   background: var(--red);
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
+  -webkit-mask-image: var(--logo); -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain;
+  mask-image: var(--logo); mask-repeat: no-repeat; mask-position: center; mask-size: contain;
 }
+@media (forced-colors: active) { .bar-logo { forced-color-adjust: none; background: CanvasText; } }
 
 /* 세 단 배치 */
 .shell {
@@ -251,7 +254,7 @@ button, input { font: inherit; color: inherit; }
   border-radius: 8px;
   background: var(--bg);
 }
-.search input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search input:focus { border-color: var(--red); }
 .search button {
   padding: 0 0.7rem;
   border: 1px solid var(--line);
@@ -376,7 +379,8 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 .toc-inline summary { padding: 0.55rem 0.9rem; font-weight: 700; cursor: pointer; }
 .toc-inline ul { padding: 0 0.4rem 0.6rem; }
 
-/* 표지 띠: 강의 본문과 과정 소개의 제목 */
+/* 표지 띠: 강의 본문과 과정 소개의 제목
+   띠(#F7585C) 위의 흰 글자는 명도 대비가 3.23:1이므로 큰 제목 하나에만 씁니다. 그 밖의 작은 글자는 모두 흰 칩 위에 둡니다. */
 .hero {
   position: relative;
   overflow: hidden;
@@ -424,6 +428,9 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 }
 .hero-pills a small { font-weight: 500; font-size: 0.8rem; color: #50525A; }
 .hero-pills a:hover { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 0 0 0 3px rgba(255, 255, 255, 0.45); }
+.hero :focus-visible { outline-color: #fff; }
+/* 제목 뒤의 괄호(예: 과정 소개의 'CCA-F 범위 기반')는 읽는 순서를 그대로 두고 화면에서만 위로 올립니다. */
+.md .hero h1.kicker-after { display: flex; flex-direction: column-reverse; align-items: flex-start; }
 /* 슬라이드 표지의 장식: 반투명한 둥근 사각형 두 개, 종이비행기를 담은 마름모, 손으로 그린 곡선 */
 .hero-deco { position: absolute; right: 1.5rem; bottom: 1rem; z-index: 0; width: 13.5rem; height: 12.4rem; pointer-events: none; }
 .hero-deco .sq { position: absolute; width: 6rem; height: 6rem; border-radius: 1.1rem; background: rgba(255, 255, 255, 0.16); }
@@ -489,7 +496,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
   color: var(--accent);
 }
 .md > h3 { position: relative; margin-top: 2.1rem; padding-left: 1.05rem; }
-.md > h3::before { content: ""; position: absolute; left: 0; top: 0.74em; width: 0.6rem; height: 3px; border-radius: 2px; background: var(--red); }
+.md > h3::before { content: ""; position: absolute; left: 0; top: 0.74em; width: 0.6rem; height: 0; border-top: 3px solid var(--red); border-radius: 2px; }
 .md h3 { font-size: 1.16rem; line-height: 1.45; font-weight: 800; text-wrap: balance; }
 .md > h4 { margin-top: 1.6rem; }
 .md h4, .md h5 { font-size: 1rem; font-weight: 800; }
@@ -500,7 +507,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 /* 글머리표는 슬라이드의 목록처럼 짧은 빨간 선으로 그립니다. */
 .md ul { list-style: none; }
 .md ul > li { position: relative; }
-.md ul > li::before { content: ""; position: absolute; left: -1.05rem; top: 0.86em; width: 0.55rem; height: 2px; border-radius: 1px; background: var(--red); }
+.md ul > li::before { content: ""; position: absolute; left: -1.05rem; top: 0.86em; width: 0.55rem; height: 0; border-top: 2px solid var(--red); }
 .md ol > li::marker { color: var(--accent); font-family: var(--font-label); font-weight: 700; font-size: 0.86em; }
 .md li:has(> input[type="checkbox"]), .md li:has(> p > input[type="checkbox"]) { list-style: none; position: relative; }
 .md li:has(> input[type="checkbox"])::before, .md li:has(> p > input[type="checkbox"])::before { content: none; }
@@ -526,13 +533,10 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 .md blockquote p { white-space: pre-line; }
 .md .eli5-note { margin: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 6px; background: var(--accent-soft); }
 .md .eli5-note > * + * { margin-top: 0.5rem; }
-.md hr {
-  height: 4px;
-  border: 0;
-  background:
-    linear-gradient(var(--red), var(--red)) left center / 3.75rem 4px no-repeat,
-    linear-gradient(var(--rule), var(--rule)) left center / 100% 2px no-repeat;
-}
+.md hr { position: relative; height: 0; overflow: visible; border: 0; border-top: 2px solid var(--rule); }
+.md hr::before { content: ""; position: absolute; left: 0; top: -3px; width: 3.75rem; border-top: 4px solid var(--red); }
+/* 구분선 바로 뒤의 큰 제목은 자기 머리 선을 그리지 않아서 선이 두 번 겹치지 않게 합니다. */
+.md > hr + h2 { margin-top: 1.6rem; padding-top: 0; background: none; }
 .md code {
   font-family: var(--font-mono);
   font-size: 0.9em;
@@ -701,7 +705,13 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
   .bar-note { display: none; }
   .bar-logo { width: 3.6rem; height: 1.45rem; }
   .hero { min-height: 0; padding: 1.5rem 1.3rem 1.4rem; border-radius: 16px; }
-  .md .hero-pills { margin-top: 1.25rem; }
+  .md .hero-pills { max-width: none; margin-top: 1.25rem; }
+  /* @container를 지원하지 않는 브라우저(Safari 15, Firefox 110 미만)를 위한 같은 규칙 */
+  .md .hero h1 { max-width: none; padding-right: 3.4rem; }
+  .hero-deco { right: 0.9rem; top: 1rem; bottom: auto; width: 3.6rem; height: 3.6rem; }
+  .hero-deco .sq, .hero-deco .sqg { display: none; }
+  .hero-deco .dia { right: 0.5rem; bottom: auto; top: 0.5rem; width: 2.6rem; height: 2.6rem; border-radius: 0.6rem; }
+  .hero-deco .dia svg { width: 1.2rem; height: 1.2rem; }
   .main {
     padding-block: 1.5rem 4rem;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -734,6 +744,11 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
   .bar, .side, .toc, .toc-inline, .pager, .sheet-foot { display: none !important; }
   .shell { display: block; }
   .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .md pre { background: none; color: var(--fg); border-color: var(--line); }
+  .copy { display: none; }
+  .table-wrap { overflow: visible; }
+  .md th { white-space: normal; }
+  .md table.wide, .md table.wider { min-width: 0; }
   .walk { display: none; }
   .diagram path.flowchart-link { opacity: 1 !important; }
   .diagram g.node :is(rect, polygon, circle, ellipse, path) { fill-opacity: 1 !important; stroke-opacity: 1 !important; }
@@ -748,7 +763,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 .eli5 { margin: 0; padding: 1.2rem 1.3rem 1.05rem; border: 1px solid var(--card-bd, var(--line)); border-radius: 16px; background: var(--card, var(--bg-side)); box-shadow: var(--shadow, none); }
 .eli5 > * + * { margin-top: 0.5rem; }
 .eli5 p { margin-bottom: 0; }
-.eli5-kicker { margin: 0; font: 500 0.76rem/1.3 var(--font-label, var(--font-body)); letter-spacing: 0.06em; word-spacing: -0.28em; color: var(--accent); }
+.eli5-kicker { margin: 0; font: 500 0.76rem/1.3 var(--font-label, var(--font-body)); letter-spacing: 0.06em; word-spacing: var(--label-ws, normal); color: var(--accent); }
 .eli5-title { margin-top: 0.25rem; font: 800 1.22rem/1.4 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .eli5-say { font-size: 0.98rem; line-height: 1.65; }
 .eli5 code { font-family: var(--font-mono); font-size: 0.9em; padding: 0.06em 0.32em; border: 1px solid var(--code-bd, var(--code-bg)); border-radius: 5px; background: var(--code-bg); }
@@ -790,7 +805,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 
 /* 눌러 보기: 단계별로 보기(steps)와 골라 보기(groups) */
 .eli5-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; margin-top: 0.9rem; }
-.eli5-ctl-name { flex: none; font: 500 0.74rem/1.3 var(--font-label, var(--font-body)); letter-spacing: 0.05em; word-spacing: -0.28em; color: var(--muted); }
+.eli5-ctl-name { flex: none; font: 500 0.74rem/1.3 var(--font-label, var(--font-body)); letter-spacing: 0.05em; word-spacing: var(--label-ws, normal); color: var(--muted); }
 .eli5-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: 1 1 0; min-width: 0; }
 .eli5-chip, .eli5-play, .eli5-nav button {
   display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.1rem; padding: 0.2rem 0.75rem;
@@ -1346,13 +1361,18 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
     const h1 = article.firstElementChild;
     if (!h1 || h1.tagName !== 'H1' || h1.children.length) return;
     const text = h1.textContent.trim();
-    let kicker = '';
-    let main = text;
+    const kicker = (k) => '<span class="h1-kicker">' + esc(k) + '</span>';
+    const main = (t) => '<span class="h1-main">' + esc(t) + '</span>';
     let m = /^(\d+회차)\.\s*(.+)$/.exec(text);
-    if (m) { kicker = m[1]; main = m[2]; }
-    else if ((m = /^(.+?)\s*\(([^()]+)\)$/.exec(text))) { main = m[1]; kicker = m[2]; }
-    h1.innerHTML = (kicker ? '<span class="h1-kicker">' + esc(kicker) + '</span><span class="sr-only">. </span>' : '')
-      + '<span class="h1-main">' + esc(main) + '</span>';
+    if (m) {
+      h1.innerHTML = kicker(m[1]) + '<span class="sr-only">. </span>' + main(m[2]);
+    } else if ((m = /^(.+?)\s*\(([^()]+)\)$/.exec(text))) {
+      // 괄호 안의 말은 화면에서 제목 위의 칩으로 올리되, 읽는 순서는 원문대로 둡니다.
+      h1.innerHTML = main(m[1]) + '<span class="sr-only"> (</span>' + kicker(m[2]) + '<span class="sr-only">)</span>';
+      h1.classList.add('kicker-after');
+    } else {
+      h1.innerHTML = main(text);
+    }
     const hero = el('header', 'hero');
     hero.innerHTML = DECO;
     h1.replaceWith(hero);
@@ -1372,6 +1392,9 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
         a.append(small);
       } else if (it.hint) {
         a.title = it.hint;
+        const more = el('span', 'sr-only');
+        more.textContent = ': ' + it.hint;
+        a.append(more);
       }
       pills.append(a);
     }
@@ -1869,7 +1892,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
     const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         // SVG 안의 글자에 mark를 끼우면 그 글자가 그려지지 않으므로 그림 안은 건너뜁니다.
-        if (!node.nodeValue || node.parentElement.closest('.diagram, .copy, svg, .eli5-live')) return NodeFilter.FILTER_REJECT;
+        if (!node.nodeValue || node.parentElement.closest('.diagram, .copy, svg, .eli5-live, .hero-pills')) return NodeFilter.FILTER_REJECT;
         return node.nodeValue.toLowerCase().includes(needle) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
