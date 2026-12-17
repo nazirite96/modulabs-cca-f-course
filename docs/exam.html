@@ -9,59 +9,95 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <style>
-/* 시험센터 단말기: 위쪽 고정 막대(시간, 진행), 가운데 문항 한 개, 오른쪽 문항 번호판 */
+/* 시험센터 단말기: 위쪽 고정 막대(시간, 진행), 가운데 문항 한 개, 오른쪽 문항 번호판
+   디자인은 모두의연구소 슬라이드 템플릿(modulabs-red)을 따릅니다. 머리 막대 아래의 빨간 선은 답한 문항의 비율만큼 늘어나고,
+   시작 화면의 제목은 표지처럼 빨간 띠 위에 둡니다. 고른 보기는 남색, 시작과 제출 같은 주요 버튼은 빨강입니다. */
 :root {
-  --bg: #F3F5F8; --panel: #FFFFFF; --ink: #16202C; --muted: #566273; --line: #D7DDE5;
-  --accent: #1D4F91; --accent-ink: #FFFFFF; --accent-soft: #E3EBF6;
+  --bg: #F5F7FA; --panel: #FFFFFF; --ink: #2E2F35; --muted: #62646C; --line: #E4E6EB; --rule: #E3E3E6;
+  --red: #F7585C; --hero: #F7585C; --hero-ink: #C42B33;
+  --primary: #C8323A; --primary-ink: #FFFFFF;
+  --accent: #31538F; --accent-ink: #FFFFFF; --accent-soft: #E8EEF8;
   --flag: #A86A12; --flag-soft: #FBEFD9;
-  --ok: #1B7349; --ok-soft: #DFF2E7; --bad: #B02A22; --bad-soft: #FAE3E0;
-  --code-bg: #EEF1F5;
-  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ok: #1B7349; --ok-soft: #DFF2E7; --bad: #C42B33; --bad-soft: #FDE3E4;
+  --code-bg: #F3F4F7;
+  --shadow: 0 8px 26px rgba(24, 28, 40, 0.06);
+  --sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --latin: "Archivo", "Noto Sans KR", system-ui, sans-serif;
+  --logo: url("data:image/png;base64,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");
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0F141B; --panel: #171E27; --ink: #E4E9F0; --muted: #9AA6B6; --line: #2A3441;
-  --accent: #7FA9E6; --accent-ink: #0F141B; --accent-soft: #1C2A3D;
-  --flag: #E2A84B; --flag-soft: #33281A; --ok: #5CC28E; --ok-soft: #16301F; --bad: #EE7D74; --bad-soft: #3A1D1B;
-  --code-bg: #1F2833; color-scheme: dark; } }
+/* 기기가 다크 모드여도 밝은 화면으로 보입니다. 어두운 화면은 html에 data-theme="dark"를 붙일 때만 씁니다. */
 :root[data-theme="dark"] {
-  --bg: #0F141B; --panel: #171E27; --ink: #E4E9F0; --muted: #9AA6B6; --line: #2A3441;
-  --accent: #7FA9E6; --accent-ink: #0F141B; --accent-soft: #1C2A3D;
-  --flag: #E2A84B; --flag-soft: #33281A; --ok: #5CC28E; --ok-soft: #16301F; --bad: #EE7D74; --bad-soft: #3A1D1B;
-  --code-bg: #1F2833; color-scheme: dark; }
+  --bg: #121318; --panel: #1A1C22; --ink: #E6E7EB; --muted: #A2A5AE; --line: #2A2C33; --rule: #34373F;
+  --red: #FF6B6F; --hero: #D9474D; --hero-ink: #B8262E;
+  --primary: #FF8589; --primary-ink: #121318;
+  --accent: #9DB8EE; --accent-ink: #121318; --accent-soft: #1C2840;
+  --flag: #E2A84B; --flag-soft: #33281A; --ok: #5CC28E; --ok-soft: #16301F; --bad: #FF8589; --bad-soft: #3A1E22;
+  --code-bg: #20232A; --shadow: none; color-scheme: dark; }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--panel); }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* 상단 막대 */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--panel); }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rule); }
+.bar-progress { position: absolute; left: 0; bottom: -1px; z-index: 1; width: max(4.5rem, calc(var(--read, 0) * 100%)); height: 4px; background: var(--red); transition: width .3s ease; pointer-events: none; }
+.bar-logo { display: block; flex: none; width: 4.4rem; height: 1.75rem; background: var(--red); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .bar .wrap { display: flex; align-items: center; gap: 16px; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
-.brand { font-weight: 700; letter-spacing: -0.01em; }
+.brand { font-weight: 800; letter-spacing: -0.01em; }
 .brand small { font-weight: 500; color: var(--muted); margin-left: 8px; font-size: 13px; }
 .bar .spacer { flex: 1; }
-.timer { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 20px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.timer { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 19px; padding: 1px 14px; border: 1px solid var(--line); border-radius: 999px; }
 .timer.warn { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
-.count { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+/* 교안으로 돌아가는 링크(내보낼 때 막대에 붙습니다)는 열람 화면의 '모의고사' 링크와 같은 빨간 테두리 알약입니다. */
+.bar a.btn { color: var(--primary); border-color: var(--primary); }
+.bar a.btn:hover { background: var(--bad-soft); }
+/* 좁은 화면에서 시계나 진행 글자가 보일 때는 로고를 숨겨서 막대가 두 줄로 늘어나지 않게 합니다. */
+@media (max-width: 600px) { .bar:has(.timer:not([hidden])) .bar-logo, .bar:has(.count:not([hidden])) .bar-logo { display: none; } }
 
-.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 8px 16px; font-weight: 600; }
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+.btn:hover { border-color: var(--red); }
+.btn.primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .btn.flagged { background: var(--flag-soft); border-color: var(--flag); color: var(--flag); }
-.btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+.btn.danger { background: var(--bad); color: var(--primary-ink); border-color: var(--bad); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 main { padding-block: 28px 64px; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 
+/* 표지 띠: 시작 화면의 제목. 띠 위의 작은 글자는 흰 칩과 흰 카드 위에 둡니다. */
+.hero { position: relative; overflow: hidden; isolation: isolate; margin-bottom: 24px; padding: 30px 34px 30px; border-radius: 20px; background: var(--hero); color: #fff; container-type: inline-size; }
+.hero-kicker { position: relative; z-index: 1; display: inline-block; padding: 3px 13px; border-radius: 999px; background: #fff; color: var(--hero-ink); font-size: 13px; font-weight: 700; }
+.hero h1 { position: relative; z-index: 1; margin: 14px 0 22px; color: #fff; font-size: clamp(30px, 22px + 2vw, 42px); font-weight: 900; letter-spacing: -0.015em; line-height: 1.2; }
+.hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 9.5rem)); gap: 10px; }
+.hero-stats div { padding: 10px 14px 9px; border-radius: 14px; background: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08); }
+.hero-stats b { display: block; font-family: var(--latin); font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--hero-ink); font-variant-numeric: tabular-nums; }
+.hero-stats span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #50525A; }
+.hero-deco { position: absolute; right: 28px; bottom: 18px; z-index: 0; width: 214px; height: 198px; pointer-events: none; }
+.hero-deco .sq { position: absolute; width: 96px; height: 96px; border-radius: 18px; background: rgba(255, 255, 255, 0.16); }
+.hero-deco .sq1 { right: 75px; top: 0; }
+.hero-deco .sq2 { right: 114px; top: 82px; }
+.hero-deco .dia { position: absolute; right: 3px; bottom: 14px; display: grid; place-items: center; width: 102px; height: 102px; border-radius: 18px; background: rgba(255, 255, 255, 0.16); transform: rotate(45deg); }
+.hero-deco .dia svg { width: 40px; height: 40px; transform: rotate(-45deg); }
+.hero-deco .sqg { position: absolute; left: 6px; bottom: 18px; width: 76px; height: auto; }
+/* 띠가 좁으면 숫자 카드가 장식을 가리므로, 띠의 폭을 기준으로 마름모만 오른쪽 위에 작게 둡니다. */
+@container (max-width: 960px) {
+  .hero-deco { right: 14px; top: 16px; bottom: auto; width: 56px; height: 56px; }
+  .hero-deco .sq, .hero-deco .sqg { display: none; }
+  .hero-deco .dia { right: 8px; top: 8px; bottom: auto; width: 40px; height: 40px; border-radius: 10px; }
+  .hero-deco .dia svg { width: 19px; height: 19px; }
+}
+
 /* 시작 화면 */
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
 .intro h1 { font-size: 28px; margin-bottom: 8px; }
 .lead { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; }
@@ -69,9 +105,11 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .facts div:first-child { border-left: 0; }
 .facts b { display: block; font-family: var(--mono); font-size: 22px; font-variant-numeric: tabular-nums; }
 .facts span { font-size: 13px; color: var(--muted); }
-.rules { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 6px; list-style: none; }
+.rules li { position: relative; }
+.rules li::before { content: ""; position: absolute; left: -17px; top: 0.86em; width: 9px; height: 2px; border-radius: 1px; background: var(--red); }
 .modes { display: grid; gap: 10px; margin: 16px 0 20px; }
-.mode { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; cursor: pointer; }
+.mode { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
 .mode:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .mode input { margin-top: 6px; accent-color: var(--accent); }
 .mode b { display: block; }
@@ -80,7 +118,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .check input { accent-color: var(--accent); }
 .domains { width: 100%; border-collapse: collapse; font-size: 14px; }
 .domains td { padding: 7px 0; border-top: 1px solid var(--line); }
-.domains td:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding-left: 12px; }
+.domains td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding-left: 12px; }
 .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
 .resume { border-color: var(--flag); background: var(--flag-soft); margin-bottom: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .resume p { margin: 0; flex: 1; min-width: 220px; }
@@ -88,7 +126,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 /* 시험 화면 */
 .exam { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
 .qhead { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-.qno { font-family: var(--mono); font-weight: 600; }
+.qno { font-family: var(--mono); font-weight: 700; font-size: 18px; letter-spacing: 0.02em; }
 .pick { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .md p { margin: 0 0 12px; }
 .md pre { background: var(--code-bg); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
@@ -99,7 +137,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .md ul, .md ol { margin: 0 0 12px; padding-left: 22px; }
 .md a { color: var(--accent); }
 .opts { display: grid; gap: 10px; margin: 18px 0 22px; }
-.opt { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 12px 14px; width: 100%; }
+.opt { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 12px 14px; width: 100%; }
 .opt:hover { border-color: var(--accent); }
 .opt .k { font-family: var(--mono); font-weight: 600; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
 .opt.multi .k { border-radius: 5px; }
@@ -137,13 +175,13 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 
 /* 결과 화면 */
 .score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; margin-bottom: 24px; }
-.big { font-family: var(--mono); font-size: 64px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; margin: 10px 0 6px; }
+.big { font-family: var(--latin); font-size: 68px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; margin: 12px 0 6px; }
 .big small { font-size: 20px; color: var(--muted); }
 .chip { display: inline-block; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: 14px; }
 .chip.pass { background: var(--ok-soft); color: var(--ok); }
 .chip.fail { background: var(--bad-soft); color: var(--bad); }
 .scale { position: relative; height: 8px; background: var(--line); border-radius: 4px; margin: 18px 0 6px; }
-.scale .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
+.scale .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--red); }
 .scale .cut { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
 .scale-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .drow { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
@@ -151,8 +189,8 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .drow .bar2 span { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
 .drow b { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
-.filters .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.ritem { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin-bottom: 14px; }
+.filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.ritem { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin-bottom: 14px; box-shadow: var(--shadow); }
 .ritem summary { cursor: pointer; padding: 12px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; list-style: none; }
 .ritem summary::-webkit-details-marker { display: none; }
 .ritem .body { padding: 0 16px 16px; border-top: 1px solid var(--line); padding-top: 14px; }
@@ -168,14 +206,14 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 .ropt em { font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .ropt.right em { color: var(--ok); }
 .ropt.wrong em { color: var(--bad); }
-.exp { background: var(--bg); border-radius: 6px; padding: 12px 14px; margin-top: 12px; font-size: 15px; }
+.exp { background: var(--bg); border-left: 4px solid var(--red); border-radius: 0 12px 12px 0; padding: 12px 16px; margin-top: 12px; font-size: 15px; }
 .exp ul { padding-left: 18px; margin: 0; }
 .exp li + li { margin-top: 6px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .scope { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: -6px 0 16px; font-size: 15px; }
 .scope select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; max-width: 100%; }
 .practice { max-width: 860px; margin: 0 auto; }
-.fb { border-radius: 8px; padding: 12px 14px; margin: 16px 0 12px; }
+.fb { border-radius: 0 12px 12px 0; border-left: 4px solid currentColor; padding: 12px 14px; margin: 16px 0 12px; }
 .fb.good { background: var(--ok-soft); color: var(--ok); }
 .fb.bad { background: var(--bad-soft); color: var(--bad); }
 .opts-r { margin-bottom: 8px; }
@@ -184,6 +222,8 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 
 @media (max-width: 860px) {
   .intro, .exam, .score { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 24px 20px; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .side { position: static; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts div:nth-child(3) { border-left: 0; }
@@ -198,6 +238,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
   .panel { padding: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) { .opt, .cell, .btn { transition: background-color .12s, border-color .12s; } }
+@media (prefers-reduced-motion: reduce) { .bar-progress { transition: none; } }
 </style>
 </head>
 <body>
@@ -207,7 +248,9 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
     <a class="btn" href="./" style="padding:4px 12px;font-size:14px;text-decoration:none">교안 보기</a><div class="spacer"></div>
     <span class="count" id="count" hidden></span>
     <span class="timer" id="timer" hidden aria-live="off">120:00</span>
+    <span class="bar-logo" role="img" aria-label="모두의연구소"></span>
   </div>
+  <span class="bar-progress" id="bar-progress" aria-hidden="true"></span>
 </header>
 
 <main class="wrap" id="app"></main>
@@ -277,15 +320,19 @@ function startTick() {
   }, 500);
 }
 
+const $progress = document.getElementById("bar-progress");
+function setProgress(r) { $progress.style.setProperty("--read", Math.max(0, Math.min(1, r)).toFixed(4)); }
 function renderBar() {
   if (P) {
     $timer.hidden = true; $count.hidden = false;
     const done = P.ids.filter(x => P.checked[x]);
     $count.textContent = "맞힘 " + done.filter(x => okP(x)).length + " / 푼 문항 " + done.length;
+    setProgress(done.length / P.ids.length);
     return;
   }
   const live = S && !S.endAt;
   $timer.hidden = !live; $count.hidden = !live;
+  setProgress(live ? S.ids.filter(answered).length / S.ids.length : 0);
   if (live) {
     const done = S.ids.filter(answered).length;
     $count.textContent = "답한 문항 " + done + " / " + S.ids.length;
@@ -308,18 +355,22 @@ function renderIntro() {
   const resume = saved && !saved.endAt && saved.startAt + saved.dur > Date.now();
   const lastResult = saved && saved.endAt;
   app.innerHTML = `
+  <header class="hero">
+    <div class="hero-deco" aria-hidden="true"><span class="sq sq1"></span><span class="sq sq2"></span><span class="dia"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span><svg class="sqg" viewBox="0 0 150 90" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"><path d="M8 70 C40 30 60 95 95 55 C115 32 130 50 142 38"/></svg></div>
+    <span class="hero-kicker">Claude 에이전트 설계 실무 과정</span>
+    <h1>CCA-F 형식 모의고사</h1>
+    <div class="hero-stats">
+      <div><b>60</b><span>문항</span></div>
+      <div><b>120</b><span>분</span></div>
+      <div><b>720</b><span>합격 점수(1,000점 만점)</span></div>
+      <div><b>5</b><span>도메인</span></div>
+    </div>
+  </header>
   <div class="intro">
     <section class="panel">
       ${resume ? `<div class="panel resume"><p>진행 중인 ${esc(MODES[saved.mode].label)}가 있습니다. 남은 시간은 ${fmt(saved.startAt + saved.dur - Date.now())}입니다. 시간은 화면을 닫아 둔 동안에도 흘렀습니다.</p><button class="btn primary" id="resume">이어서 풀기</button></div>` : ""}
       ${lastResult ? `<div class="panel resume"><p>지난번에 본 시험의 결과가 남아 있습니다.</p><button class="btn" id="last">지난 결과 보기</button></div>` : ""}
-      <h1>CCA-F 형식 모의고사</h1>
       <p class="lead">공식 시험과 같은 문항 수와 제한 시간으로 과정 퀴즈 문항을 풉니다. 시험 중에는 정답을 보여 주지 않고, 제출한 뒤에 점수와 도메인별 정답률, 문항별 해설을 보여 줍니다. 한 문항씩 풀고 바로 풀이를 보려면 문항별 연습을 고릅니다.</p>
-      <div class="facts">
-        <div><b>60</b><span>문항</span></div>
-        <div><b>120</b><span>분</span></div>
-        <div><b>720</b><span>합격 점수(1,000점 만점)</span></div>
-        <div><b>5</b><span>도메인</span></div>
-      </div>
       <div class="modes" role="radiogroup" aria-label="시험 길이">
         <label class="mode"><input type="radio" name="mode" id="mode-full" value="full" checked><div><b>실전 모의고사: 60문항, 120분</b><span>과정 퀴즈 60문항을 모두 풉니다. 공식 시험의 문항 수, 시간과 같습니다.</span></div></label>
         <label class="mode"><input type="radio" name="mode" id="mode-half" value="half"><div><b>절반 모의고사: 30문항, 60분</b><span>도메인 비중에 맞춰 30문항을 무작위로 뽑습니다(8, 5, 6, 6, 5문항).</span></div></label>
