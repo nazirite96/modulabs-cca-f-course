@@ -7,6 +7,7 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>CCA-F 모의고사</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
@@ -15,6 +16,7 @@
    디자인은 모두의연구소 슬라이드 템플릿(modulabs-red)을 따릅니다. 머리 막대 아래의 빨간 선은 답한 문항의 비율만큼 늘어나고,
    시작 화면의 제목은 표지처럼 빨간 띠 위에 둡니다. 고른 보기는 남색, 시작과 제출 같은 주요 버튼은 빨강입니다. */
 :root {
+  color-scheme: only light;   /* 기기 다크 모드와 브라우저의 강제 다크를 따르지 않습니다. */
   --bg: #F5F7FA; --panel: #FFFFFF; --ink: #2E2F35; --muted: #62646C; --line: #E4E6EB; --rule: #E3E3E6;
   --red: #F7585C; --hero: #F7585C; --hero-ink: #C42B33;
   --primary: #C8323A; --primary-ink: #FFFFFF;
@@ -222,11 +224,6 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
   .intro, .exam, .score { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 24px 20px; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* @container를 지원하지 않는 브라우저를 위한 같은 규칙 */
-  .hero-deco { right: 14px; top: 16px; bottom: auto; width: 56px; height: 56px; }
-  .hero-deco .sq, .hero-deco .sqg { display: none; }
-  .hero-deco .dia { right: 8px; top: 8px; bottom: auto; width: 40px; height: 40px; border-radius: 10px; }
-  .hero-deco .dia svg { width: 19px; height: 19px; }
   .side { position: static; }
   .grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .big { font-size: 52px; }
@@ -239,6 +236,15 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.35; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { .opt, .cell, .btn { transition: background-color .12s, border-color .12s; } }
 @media (prefers-reduced-motion: reduce) { .bar-progress { transition: none; } }
+/* @container를 지원하지 않는 브라우저에서는 좁은 화면에서만 장식을 줄입니다. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 860px) {
+    .hero-deco { right: 14px; top: 16px; bottom: auto; width: 56px; height: 56px; }
+    .hero-deco .sq, .hero-deco .sqg { display: none; }
+    .hero-deco .dia { right: 8px; top: 8px; bottom: auto; width: 40px; height: 40px; border-radius: 10px; }
+    .hero-deco .dia svg { width: 19px; height: 19px; }
+  }
+}
 </style>
 </head>
 <body>

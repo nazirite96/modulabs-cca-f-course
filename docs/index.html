@@ -7,6 +7,7 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Claude 에이전트 설계 실무 과정</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
@@ -19,6 +20,8 @@
    - 글자에 쓰는 빨강(--accent)은 흰 바탕에서 4.5:1을 넘도록 브랜드 빨강보다 진하게 둡니다.
    - 그림 설명 안에서는 요점을 남색(--fig-key), 주의를 빨강(--fig-warn)으로 칠합니다. */
 :root {
+  /* 브라우저가 페이지를 스스로 어둡게 바꾸는 기능(강제 다크)도 따르지 않습니다. */
+  color-scheme: only light;
   /* 브랜드 색 */
   --coral: #F66B6E;
   --red: #F7585C;
@@ -451,8 +454,9 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
 .hero-deco .dia svg { width: 2.55rem; height: 2.55rem; transform: rotate(-45deg); }
 .hero-deco .sqg { position: absolute; left: 0.4rem; bottom: 1.1rem; width: 4.8rem; height: auto; }
 /* 띠가 좁으면(휴대전화, 또는 차례만 보이는 중간 폭) 제목이 장식 밑으로 들어갈 수 있습니다.
-   그래서 화면의 폭이 아니라 띠의 폭을 기준으로, 장식 가운데 종이비행기를 담은 마름모만 오른쪽 위에 작게 둡니다. */
-@container (max-width: 760px) {
+   그래서 화면의 폭이 아니라 띠의 폭을 기준으로, 장식 가운데 종이비행기를 담은 마름모만 오른쪽 위에 작게 둡니다.
+   컨테이너 쿼리는 띠의 안쪽 폭(좌우 여백을 뺀 폭)을 잽니다. 690px은 바깥 폭 약 760px에 해당합니다. */
+@container (max-width: 690px) {
   .md .hero h1 { max-width: none; padding-right: 3.4rem; }
   .md .hero-pills { max-width: none; }
   .hero-deco { right: 0.9rem; top: 1rem; bottom: auto; width: 3.6rem; height: 3.6rem; }
@@ -705,13 +709,7 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
   .bar-note { display: none; }
   .bar-logo { width: 3.6rem; height: 1.45rem; }
   .hero { min-height: 0; padding: 1.5rem 1.3rem 1.4rem; border-radius: 16px; }
-  .md .hero-pills { max-width: none; margin-top: 1.25rem; }
-  /* @container를 지원하지 않는 브라우저(Safari 15, Firefox 110 미만)를 위한 같은 규칙 */
-  .md .hero h1 { max-width: none; padding-right: 3.4rem; }
-  .hero-deco { right: 0.9rem; top: 1rem; bottom: auto; width: 3.6rem; height: 3.6rem; }
-  .hero-deco .sq, .hero-deco .sqg { display: none; }
-  .hero-deco .dia { right: 0.5rem; bottom: auto; top: 0.5rem; width: 2.6rem; height: 2.6rem; border-radius: 0.6rem; }
-  .hero-deco .dia svg { width: 1.2rem; height: 1.2rem; }
+  .md .hero-pills { margin-top: 1.25rem; }
   .main {
     padding-block: 1.5rem 4rem;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -734,6 +732,17 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
   .nav-open .shade { display: block; position: fixed; inset: 0; z-index: 25; background: var(--shade); }
   .md table.wide { min-width: 34rem; }
   .md table.wider { min-width: 46rem; }
+}
+/* @container를 지원하지 않는 브라우저(Safari 15, Firefox 110 미만)에서는 휴대전화 폭에서만 장식을 줄입니다. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 860px) {
+    .md .hero h1, .md .hero-pills { max-width: none; }
+    .md .hero h1 { padding-right: 3.4rem; }
+    .hero-deco { right: 0.9rem; top: 1rem; bottom: auto; width: 3.6rem; height: 3.6rem; }
+    .hero-deco .sq, .hero-deco .sqg { display: none; }
+    .hero-deco .dia { right: 0.5rem; bottom: auto; top: 0.5rem; width: 2.6rem; height: 2.6rem; border-radius: 0.6rem; }
+    .hero-deco .dia svg { width: 1.2rem; height: 1.2rem; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .side, .nav-open .side { transition: none; }
@@ -1392,9 +1401,6 @@ mark { background: var(--mark); color: var(--fg); border-radius: 2px; }
         a.append(small);
       } else if (it.hint) {
         a.title = it.hint;
-        const more = el('span', 'sr-only');
-        more.textContent = ': ' + it.hint;
-        a.append(more);
       }
       pills.append(a);
     }
